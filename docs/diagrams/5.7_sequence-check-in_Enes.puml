@@ -1,0 +1,91 @@
+@startuml 5.7_sequence-check-in_Enes
+' 5.7 UML Sequence diagram 2 of 3 - Check In with QR or door code (UC-05, E11) - CampusSlot
+' Owner: Enes (Frontend Developer). Text: docs/report/5.7_sequence-diagrams_Enes.md
+' Sources: frontend/src/pages/campus/CheckInPage.tsx, frontend/src/components/QrScanner.tsx,
+'          backend/src/http/routes.ts, http/controllers/index.ts (checkIn), services/CheckInService.ts,
+'          domain/checkIn.ts (chooseReservationForCheckIn), http/middleware/errorHandler.ts; 5.8.4.8, R7.
+' Render: java -jar plantuml.jar -tpng <this file>
+title CampusSlot - UML Sequence Diagram 2: Check In (UC-05, E11)
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign left
+autonumber
+
+actor "Campus User\n(Student / Academic Staff)" as U
+boundary "Check-in page\n(React)" as P
+participant "QrScanner\n(@zxing/browser)" as Q
+participant "API client\n(api.checkIns)" as C
+control "Express route\nrequireAuth > requireRole >\nrate limit > validate > checkIn\n(+ errorHandler)" as M
+control "CheckInService" as S
+participant "chooseReservationForCheckIn\n(R7 decision)" as D
+participant "Repositories" as T
+database "PostgreSQL" as DB
+
+alt scan the QR code on the door
+  U -> Q : point the camera at the QR code
+  Q -> Q : read a frame every 200 ms
+  Q --> P : onScan(qrToken); camera stops
+  P -> C : create({method: QR_SCAN, code: qrToken})
+else type the 6-digit door code
+  U -> P : type the code, click "Check in"
+  P -> P : keep digits only; must be 6 digits
+  P -> C : create({method: MANUAL_CODE, code})
+end
+
+C -> M : POST /api/v1/check-ins\nAuthorization: Bearer <JWT>
+alt no or invalid token / wrong role / too many attempts / invalid body
+  M --> C : 401 / 403 / 429 RATE_LIMITED / 400 VALIDATION_ERROR
+  C --> P : ApiError(code, message)
+  P --> U : show the message
+else request accepted
+  M -> S : checkIn(userId, method, code, now)
+  S -> T : resources.findByQrToken(code)\nor resources.findByCheckInCode(code)
+  T -> DB : SELECT resource
+  alt no resource has this code
+    S --> M : DomainError CHECKIN_CODE_INVALID
+    M --> C : 404 CHECKIN_CODE_INVALID
+    C --> P : ApiError
+    P --> U : show the message
+  else resource found
+    S -> T : reservations.findForCheckIn(userId, resourceId)
+    T --> S : the caller's reservations on this resource
+    S -> D : chooseReservationForCheckIn(candidates, now)
+    note right of D
+      Checked in this order (5.8.4.8 step 4):
+      1. CONFIRMED and start - 10 min <= now <= start + 15 min: use it
+      2. CHECKED_IN and not ended: 409 ALREADY_CHECKED_IN
+      3. CONFIRMED, window not open yet: 422 RULE_R7_TOO_EARLY
+      4. CONFIRMED, window closed: 422 RULE_R7_TOO_LATE
+      5. PENDING_APPROVAL: 422 RESERVATION_NOT_CONFIRMED
+      6. none of these: 404 NO_RESERVATION_HERE
+    end note
+    alt no reservation can be checked in
+      D --> S : DomainError (cases 2 to 6)
+      S --> M : DomainError
+      M -> M : log check_in_failed (without the code)
+      M --> C : 404 / 409 / 422 {error: {code, message}}
+      C --> P : ApiError(code, message)
+      P --> U : show the message; "Scan again" or type the code
+    else reservation in the window
+      D --> S : reservation
+      S -> S : ReservationStateMachine.next(CONFIRMED, checkIn)\ngives CHECKED_IN (T8)
+      S -> T : BEGIN; reservations.transition(id, CONFIRMED, CHECKED_IN)
+      T -> DB : UPDATE ... WHERE id = ? AND status = CONFIRMED
+      alt 0 rows changed (a second scan was first)
+        S -> T : ROLLBACK
+        S --> M : DomainError ALREADY_CHECKED_IN
+        M --> C : 409 ALREADY_CHECKED_IN
+        C --> P : ApiError
+        P --> U : show the message
+      else 1 row changed
+        S -> T : checkIns.create(reservationId, method, now)
+        T -> DB : INSERT check_in; COMMIT
+        S --> M : {checkIn, reservation}
+        M --> C : 201 {checkIn, reservation}
+        C --> P : CheckInResponse
+        P --> U : "You are checked in", resource and times
+      end
+    end
+  end
+end
+@enduml

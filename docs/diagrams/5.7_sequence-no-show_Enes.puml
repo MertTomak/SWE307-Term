@@ -1,0 +1,70 @@
+@startuml 5.7_sequence-no-show_Enes
+' 5.7 UML Sequence diagram 3 of 3 - No-show and penalty (UC-09, J1, R8, R9) - CampusSlot
+' Owner: Enes (Frontend Developer). Text: docs/report/5.7_sequence-diagrams_Enes.md
+' Sources: backend/src/jobs/SystemScheduler.ts, jobs/jobs.ts (NoShowJob), domain/penaltyPolicy.ts (decidePenalty),
+'          domain/time.ts, repositories/ReservationRepository.ts; 5.8.4.9 scheduler jobs.
+' Render: java -jar plantuml.jar -tpng <this file>
+title CampusSlot - UML Sequence Diagram 3: No-show and Penalty (UC-09, J1, R8, R9)
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign left
+autonumber
+
+control "SystemScheduler\n(timer in the backend process)" as SCH
+control "NoShowJob (J1)" as J
+participant "ReservationStateMachine" as SM
+participant "decidePenalty\n(R9 policy)" as PP
+participant "Repositories" as T
+database "PostgreSQL" as DB
+
+loop every 60 seconds
+  SCH -> SCH : runOnce(now): J3, J1, J2, J4 in this order
+  note right of SCH
+    Only J1 is shown. A run that is still busy
+    is never overlapped by the next one.
+  end note
+  SCH -> J : run(now)
+  J -> T : reservations.findConfirmedStartedBefore(now - 15 min)
+  T -> DB : SELECT CONFIRMED with startTime < now - 15 min
+  T --> J : rows (also ones missed while the server was asleep, NFR-14)
+
+  loop for each row, in its own transaction
+    J -> SM : next(CONFIRMED, noShow)
+    SM --> J : NO_SHOW (T9)
+    J -> T : BEGIN; reservations.transition(id, CONFIRMED, NO_SHOW)
+    T -> DB : UPDATE ... WHERE id = ? AND status = CONFIRMED
+    alt 0 rows changed (the user checked in just before, or another run was first)
+      J -> T : COMMIT (nothing changed)
+    else 1 row changed: the slot is free again (R3 ignores NO_SHOW)
+      J -> T : notify(userId, NO_SHOW_RECORDED)
+      J -> T : users.lockForUpdate(userId)
+      par
+        J -> T : reservations.countNoShowsSince(userId, now - 30 days)
+      else
+        J -> T : penalties.findRunning(userId, now)
+      end
+      T --> J : no-show count, running penalty or null
+      J -> PP : decidePenalty(noShows, hasRunningPenalty, now)
+      alt 3 or more no-shows and no running penalty (R9)
+        PP --> J : penalty {startsAt: now, endsAt: now + 7 days}
+        J -> T : penalties.create(...)
+        J -> T : notify(userId, PENALTY_APPLIED)
+      else otherwise
+        PP --> J : null
+      end
+      J -> T : COMMIT
+      T -> DB : all changes of this row together
+    end
+    note right of J
+      An error in one row is logged and counted as "failed";
+      the job goes on with the next row (A10).
+    end note
+  end
+  J --> SCH : JobResult {processed, failed}
+end
+
+note over SCH, DB
+  Afterwards the user sees NO_SHOW_RECORDED and PENALTY_APPLIED on the Notifications page (E12).
+  While the penalty runs, a new reservation is refused with 422 RULE_R4_ACTIVE_PENALTY (sequence diagram 1).
+end note
+@enduml
