@@ -23,6 +23,20 @@ OUTPUT = REPORT_DIR / "5.15_references_Arzum.md"
 MANUAL_EXTRAS = [
     "Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.",
     "Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.",
+    # These entries are cited in the 5.8.5, 5.9 and 5.10 files under a "Sources" heading
+    # or in the running text, not in APA form, so they are added by hand here.
+    "OWASP Foundation. (2025). *OWASP Top 10:2025*. https://top10.owasp.org/2025/ (accessed 24 Nov 2026).",
+    "OWASP Foundation. *Password Storage Cheat Sheet*. OWASP Cheat Sheet Series. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (accessed 24 Nov 2026).",
+    "Node.js. *Crypto*. Node.js documentation. https://nodejs.org/api/crypto.html (accessed 25 Nov 2026).",
+    "Law No. 6698 on the Protection of Personal Data (KVKK). https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=6698&MevzuatTertip=5 (accessed 23 and 24 Nov 2026).",
+    "Law No. 6698 on the Protection of Personal Data, consolidated official text with Art. 9 as amended by Law No. 7499, Art. 34 (Official Gazette 12 Mar 2024, No. 32487). https://mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf (accessed 25 Nov 2026).",
+    "Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik. (2024, 10 July). Resmî Gazete, No. 32598. https://www.resmigazete.gov.tr/eskiler/2024/07/20240710-2.htm (accessed 25 Nov 2026).",
+    "Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik. (2017, 28 October). Resmî Gazete, No. 30224. https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=24038&MevzuatTertip=5 (accessed 23 Nov 2026).",
+    "MDN Web Docs. *MediaDevices: getUserMedia() method*. https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia (accessed 23 Nov 2026).",
+    "Google. *Cloud Firestore locations*. https://firebase.google.com/docs/firestore/locations (accessed 25 Nov 2026).",
+    "Google. *Cloud Firestore transactions*. https://firebase.google.com/docs/firestore/manage-data/transactions (accessed 25 Nov 2026).",
+    "Microsoft. *Microsoft Power Apps pricing*. https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing (accessed 25 Nov 2026).",
+    "Google. *Google AppSheet pricing*. https://about.appsheet.com/pricing/ (accessed 25 Nov 2026).",
 ]
 
 HEADING = re.compile(r"^#{1,6}\s")
