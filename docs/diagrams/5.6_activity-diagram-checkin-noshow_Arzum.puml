@@ -27,7 +27,7 @@ if (Resource found?) then (yes)
     stop
   else (no)
     |System|
-    :Refuse and say why (FR-37):\ntoo early, too late, already checked in,\nnot confirmed, or no reservation here;
+    :Refuse and say why (FR-37, 5.8.4.8):\ntoo early, too late, already checked in,\nnot confirmed, or no reservation here;
     |Campus User|
     :Read the reason;
   endif
