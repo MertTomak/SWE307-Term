@@ -18,7 +18,7 @@ Answers are summarised from the interview notes. "Not answered" means the questi
 
 | No. | Question (short) | Answer |
 |---|---|---|
-| K1 | System, since when, which resources | The interviewee named the system "Coha". The library's own web page (DOC-10, https://kutuphane.istinye.edu.tr/tr/grup-calisma-odalari, accessed 28 Nov 2026) shows that study rooms are booked through the room booking service of the library catalogue (katalog.istinye.edu.tr/vufind/Services/RoomBooking, a VuFind interface). Since when: not answered. Resources: study rooms only, 6 in total (4 in the main library and 2 at the Topkapı campus). No laboratories and no equipment. |
+| K1 | System, since when, which resources | The interviewee named the system Koha (noted as "Coha" during the interview). The library catalogue page confirms Koha: it describes its new-titles list as "Koha kataloğuna en son eklenen 15 kitap" (DOC-11, https://katalog.istinye.edu.tr/vufind/, accessed 28 Nov 2026). Study rooms are booked through the room booking service of the same catalogue's VuFind interface (katalog.istinye.edu.tr/vufind/Services/RoomBooking), as the library's rules page states (DOC-10, https://kutuphane.istinye.edu.tr/tr/grup-calisma-odalari, accessed 28 Nov 2026). Since when: not answered. Resources: study rooms only, 6 in total (4 in the main library and 2 at the Topkapı campus). No laboratories and no equipment. |
 | K2 | How students book; limits | Students log in with their student information system (OİS) password. One booking per day, at most 2 hours. DOC-10 adds: bookings up to 3 days ahead, groups of 3–8 students, at least 3 present. |
 | K3 | How arrival is confirmed | Not answered directly. DOC-10: the group collects the room key at the information desk against the ID cards of all members, so arrival is confirmed by hand by the librarian. |
 | K4 | Automatic cancellation; no-show rate | A booking that is not confirmed is cancelled within 15 minutes. DOC-10 makes this precise: a booked room is cancelled if its key is not collected within 15 minutes. No-show rate: not answered. |
@@ -31,7 +31,7 @@ Answers are summarised from the interview notes. "Not answered" means the questi
 
 ## Key findings
 
-1. An online booking system already exists on campus, but only for the library's 6 study rooms. Laboratories and equipment are not in it. This supports the scope in 5.2.3 (library study rooms out of scope; labs and equipment in scope).
+1. An online booking system already exists on campus (Koha library system, room booking through its VuFind catalogue interface), but only for the library's 6 study rooms. Laboratories and equipment are not in it. This supports the scope in 5.2.3 (library study rooms out of scope; labs and equipment in scope).
 2. The library system already applies a time limit (2 hours, once a day, up to 3 days ahead) and cancels a booking whose key is not collected within 15 minutes, which is close to rules R1, R2 and R8 of CampusSlot. Arrival is checked by hand at the information desk (key against ID), not by the system.
 3. There is no automatic penalty for repeated no-shows; only a general sanction for rule violations, decided by staff (DOC-10). This is a difference between the existing system and CampusSlot (R9).
 4. Staff still have a manual task: they approve bookings during working hours (09:00–17:00), and the main complaints involve student e-mails and approvals.
