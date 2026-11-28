@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | Interview ID | INT-02 |
-| Date | 27 Nov 2026 |
-| Time | [TBD] |
+| Date | 27 Nov 2026 (Friday) |
+| Time | 12:10–12:20 |
 | Place / mode | Face to face, university library |
 | Interviewee role (no name) | Library staff member who handles study room bookings |
 | Interviewer | Zeynep (with a team member) |
-| Consent to notes / audio | Notes: [TBD] / Audio: no recording |
-| Duration | [TBD] minutes |
-| Summary confirmed by the interviewee | [TBD: by e-mail on date / read back at the end] |
+| Consent to notes / audio | Notes: yes / Audio: no recording |
+| Duration | 10 minutes |
+| Summary confirmed by the interviewee | Yes: the notes were read back to the interviewee at the end of the interview and confirmed (no e-mail sent) |
 
 ## Answers
 
