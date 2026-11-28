@@ -19,7 +19,7 @@ start
 |System|
 :Check the input and the resource\n(end after start, start not in the past,\nresource exists and is active);
 if (Input and resource valid?) then (no)
-  :Refuse the request and\nname the problem (FR-20, FR-21);
+  :Refuse the request and\nname the problem (FR-20, FR-11);
   |Campus User|
   :Read the message;
   stop
