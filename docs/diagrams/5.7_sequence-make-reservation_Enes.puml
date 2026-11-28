@@ -1,0 +1,79 @@
+@startuml 5.7_sequence-make-reservation_Enes
+' 5.7 UML Sequence diagram 1 of 3 - Make Reservation (UC-03, E07) - CampusSlot
+' Owner: Enes (Frontend Developer). Text: docs/report/5.7_sequence-diagrams_Enes.md
+' Sources: backend/src/http/routes.ts, http/controllers/index.ts (createReservation),
+'          services/ReservationService.ts (create), domain/rules/index.ts (firstViolation, initialStatusFor),
+'          http/middleware/errorHandler.ts (HTTP_STATUS); frontend/src/api/endpoints.ts; 5.8.4.7 rule chain.
+' Render: java -jar plantuml.jar -tpng <this file>
+title CampusSlot - UML Sequence Diagram 1: Make Reservation (UC-03, E07)
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign left
+autonumber
+
+actor "Campus User\n(Student / Academic Staff)" as U
+boundary "New Reservation page\n(React)" as P
+participant "API client\n(api.reservations)" as C
+control "Express route\nrequireAuth > requireRole >\nvalidate > createReservation\n(+ errorHandler)" as M
+control "ReservationService" as S
+participant "Rule chain\nR1 > R4 > R2 > R3" as R
+participant "Repositories\n(in one transaction)" as T
+database "PostgreSQL" as DB
+
+U -> P : choose resource, start, end, purpose;\nclick "Reserve"
+P -> C : create({resourceId, startTime, endTime, purpose})
+C -> M : POST /api/v1/reservations\nAuthorization: Bearer <JWT>
+
+alt no or invalid token / wrong role / invalid body
+  M --> C : 401 UNAUTHENTICATED / 403 FORBIDDEN /\n400 VALIDATION_ERROR
+  C --> P : ApiError(code, message)
+  P --> U : show the message
+else request accepted
+  M -> S : create(caller, input, now)
+  note right of S
+    Before the transaction:
+    end <= start: 422 INVALID_TIME_RANGE
+    start < now: 422 START_IN_PAST
+    resource missing: 404 RESOURCE_NOT_FOUND
+    resource inactive: 422 RESOURCE_INACTIVE
+  end note
+  S -> T : BEGIN; users.lockForUpdate(userId)
+  T -> DB : SELECT ... FOR UPDATE
+  par read the facts for the rules
+    S -> T : penalties.findRunning(userId, now)
+  else
+    S -> T : reservations.countActiveByUser(userId, now)
+  else
+    S -> T : reservations.countOverlapping(resourceId, start, end)
+  end
+  T --> S : running penalty, active count, overlapping count
+  S -> R : firstViolation(ctx)
+  R --> S : first failing rule, or null
+
+  alt a rule fails
+    S -> T : ROLLBACK
+    S --> M : DomainError (RULE_R1_MAX_DURATION 422,\nRULE_R4_ACTIVE_PENALTY 422,\nRULE_R2_ACTIVE_LIMIT 422, RULE_R3_OVERLAP 409)
+    M --> C : 4xx {error: {code, message, rule}}
+    C --> P : ApiError(code, message)
+    P --> U : show the message (form keeps its values)
+  else all rules pass
+    S -> S : initialStatusFor(resource.type) (R5)\nEQUIPMENT: PENDING_APPROVAL, else CONFIRMED
+    S -> T : reservations.create(...)
+    T -> DB : INSERT reservation
+    alt a parallel request booked the same slot first
+      DB --> T : exclusion constraint violation
+      S --> M : DomainError RULE_R3_OVERLAP (NFR-08)
+      M --> C : 409 RULE_R3_OVERLAP
+      C --> P : ApiError
+      P --> U : show the message
+    else slot still free
+      S -> T : notify(RESERVATION_CONFIRMED or RESERVATION_PENDING)
+      T -> DB : INSERT notification; COMMIT
+      S --> M : reservation
+      M --> C : 201 ReservationDto
+      C --> P : ReservationDto
+      P --> U : show the reservation and its status
+    end
+  end
+end
+@enduml
