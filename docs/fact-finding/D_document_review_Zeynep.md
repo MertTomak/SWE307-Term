@@ -17,6 +17,7 @@ Aim: to understand the current booking process, the data it collects and the rul
 | DOC-07 | Announcements about room bookings in student messaging groups (screenshots, names hidden) | Classmates | |
 | DOC-08 | Screenshots or user guide of the library's existing room booking system, and any usage statistics it produces (personal data removed) | Library staff (INT-02), library web page | |
 | DOC-09 | The university's KVKK privacy notice (aydınlatma metni) | University web page | |
+| DOC-10 | Library web page "Grup Çalışma Odaları" (group study room usage rules and booking procedure) | Library web site | Y |
 
 ## 2. Review checklist (answer for each document found)
 
@@ -43,6 +44,7 @@ Aim: to understand the current booking process, the data it collects and the rul
 | DOC-07 | | | | | | | | | |
 | DOC-08 | | | | | | | | | |
 | DOC-09 | | | | | | | | | |
+| DOC-10 | Grup Çalışma Odaları – Kullanım Kuralları and Odaların Rezerv Edilmesi | Web page (rules) | University library (Bilgi Kaynakları ve Kütüphane Daire Başkanlığı); URL [TBD] | Not dated on the page | 28 Nov 2026 | Group study rooms at Vadi Merkez and Topkapı libraries, students only. Booked online through the catalogue's room booking service (katalog.istinye.edu.tr/vufind/Services/RoomBooking). Booking up to 3 days ahead; 2 hours per booking; groups of 3–8, at least 3 present; one use per student per day; no two rooms in the same hour; extension only if nobody else booked, and no group member may extend for the next 2 hours. Arrival: the key is collected at the information desk against ID cards of all group members; a booking whose key is not collected within 15 minutes is cancelled. Rooms open 24/7, rules apply also 17:00–08:00; rooms must be vacated 15 minutes before closing; staff check rooms periodically. Rule violations: the right to use the rooms is cancelled and, if deemed necessary, rooms are not allocated again (staff decision); no automatic penalty for repeated no-shows is described. | Supports R1/R2-type limits and R8 (15-minute release). Arrival check is manual (key and ID at the desk), which CampusSlot replaces with QR check-in (R7, F5). Advance-booking limit (3 days) is evidence for the open "advance booking" point in 5.4 F3. Sanctions are manual and discretionary, not automatic (difference from R9). | Process; Policy; Technology | DOC-10_library-group-study-rooms.png |
 
 Evidence file naming: `DOC-0x_<short-name>.pdf` or `.png`. Files that show personal data are kept only in the team's private shared folder, after names and IDs are covered. Only the record table above goes into the report.
 
