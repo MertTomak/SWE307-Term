@@ -10,7 +10,7 @@ One list of open hand-offs between team members, so nobody has to read the commi
 - Status values: `Open` · `In progress` · `Blocked` (say why in **What**).
 - Dates are from the plan in `docs/report/5.5_planning_Mert.md` and the task document. Overdue items are marked ⚠.
 
-Last updated: 27 Nov 2026 (Batuhan: H06, H47, H49, H52 done; H02, H26, H40, H42 checked on `main`; H50 risk and H51 deploy added).
+Last updated: 28 Nov 2026 (Arzum: H53 added, 5.6 activity diagram text and 5.15 references for the merge script).
 
 ## Open
 
@@ -34,6 +34,7 @@ Last updated: 27 Nov 2026 (Batuhan: H06, H47, H49, H52 done; H02, H26, H40, H42 
 | H44 | Mert, Arzum | Yağız Asker (new member) | Send Mert: full name, student ID, course section, the **date he joined**, and which work he takes. He must be in the group registration Excel before **30 Nov 23:59** (no changes after that). The 5.13 row, the 5.11 effort (C17: 33 h from a provisional 26 Nov start) and the slide team table (8 rows) wait for this. Suggested open work: 5.12 test run and screenshots with Görkem, 5.15 references with Arzum, DFD or fishbone from Zeynep, slides and video with Arzum. The team decides; the row lists only what he really does. | 28 Nov | Open | `docs/report/5.13-5.14_report-text_Mert.md`, 5.11 C17 |
 | H45 | Mert | Yağız Asker, then every member | Group registration Excel (closes **30 Nov 23:59**, no changes after). Yağız registers the group **once** in the Groups sheet: group name CampusSlot, title "Campus Resource Reservation and QR Check-in System", topic source = example topic 1, leader Mert (name and e-mail). Then **each of the 8 members enters their own row** in the Members sheet with the same Group No, own section and role (the task document says every student enters one row for themselves). Do not register the group twice. Mert checks the file on 29 Nov: one group row, 8 member rows, roles match 5.13. | 30 Nov 23:59 | Open | registration file |
 | H46 | Zeynep, Mert | Yağız Asker | 5.6 Data Flow Diagrams, taken over from Zeynep (accepted 26 Nov): Context diagram, Level 0, and Level 1 for "Make Reservation" (R1–R5 checks), Gane-Sarson notation in draw.io. For each level a table of external entities, processes, data stores and flows, and a balancing check between the levels. Data stores use the schema table names (User, Resource, Reservation, CheckIn, Penalty, Notification). Inputs: project card, 5.4 FR list, `backend/prisma/schema.prisma`; questions on the current process go to Zeynep. Yağız presents the DFDs. | 30 Nov | Open | `docs/diagrams/5.6_DFD-context_Yagiz.png`, `5.6_DFD-level0_Yagiz.png`, `5.6_DFD-level1_Yagiz.png` (+ draw.io sources) |
+| H53 | Arzum | Mert | Please add `docs/report/5.6_activity-diagrams_Arzum.md` to the 5.6 entry and `docs/report/5.15_references_Arzum.md` to the 5.15 entry (now Not started) in `docs/report/merge_report.py`, so the merged draft includes them. Also the 5.15 file is built by `docs/report/5.15_build_references_Arzum.py`; Arzum re-runs it on 4 Dec after the other sections are final. | 4 Dec | Open | `docs/report/merge_report.py` |
 
 ## Done
 
