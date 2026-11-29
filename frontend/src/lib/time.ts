@@ -19,3 +19,61 @@ export function formatDateTime(iso: string): string {
 export function formatTime(iso: string): string {
   return timeFormat.format(new Date(iso))
 }
+
+// ── Campus days and clock times ("YYYY-MM-DD", "HH:MM") ─────────────────────
+// Forms work with a campus day and a clock time; the API wants an ISO time with an offset (5.8.4.1).
+
+/**
+ * Offset of Europe/Istanbul. Turkey has kept UTC+3 all year since 2016 (no summer time),
+ * so a fixed offset is exact. The server also stores and compares in UTC.
+ */
+const CAMPUS_OFFSET = '+03:00'
+
+// "en-CA" writes dates as YYYY-MM-DD; "h23" gives 00-23 hours.
+const campusDayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
+const campusClockFormat = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+
+/** Today on campus, "2026-11-29". */
+export function campusToday(now: Date = new Date()): string {
+  return campusDayFormat.format(now)
+}
+
+/** The campus clock time of a moment, "14:05". */
+export function campusClock(moment: Date = new Date()): string {
+  return campusClockFormat.format(moment)
+}
+
+/** A campus day and a clock time as the ISO time the API expects: "2026-11-29T14:00:00+03:00". */
+export function campusDateTime(day: string, clock: string): string {
+  return `${day}T${clock}:00${CAMPUS_OFFSET}`
+}
+
+/** "2026-11-29" plus 3 days = "2026-12-02". Calendar arithmetic in UTC, so the computer's own zone does not matter. */
+export function addDays(day: string, days: number): string {
+  const date = new Date(`${day}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+/** "14:00" plus 90 minutes = "15:30". Stops at "23:59", because a reservation cannot cross midnight in this form. */
+export function addMinutesToClock(clock: string, minutes: number): string {
+  const [hours, mins] = clock.split(':').map(Number)
+  const total = Math.min(hours * 60 + mins + minutes, 23 * 60 + 59)
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
+}
+
+/** Minutes between two clock times of the same day ("10:00", "13:30" = 210). */
+export function minutesBetween(startClock: string, endClock: string): number {
+  const toMinutes = (clock: string) => {
+    const [hours, mins] = clock.split(':').map(Number)
+    return hours * 60 + mins
+  }
+  return toMinutes(endClock) - toMinutes(startClock)
+}
+
+const dayLabelFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
+
+/** "Sun 29 Nov" for "2026-11-29". */
+export function formatDay(day: string): string {
+  return dayLabelFormat.format(new Date(`${day}T00:00:00Z`))
+}
