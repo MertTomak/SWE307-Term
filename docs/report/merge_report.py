@@ -49,10 +49,11 @@ MANIFEST = [
      ["5.5_planning_Mert.md", "5.5_FPA-COCOMO_Mert.md"], "Mert", None),
     ("5.6", "Analysis Models",
      ["5.6_use-cases_Gorkem.md", "5.6_decision-tables_Gorkem.md",
-      "5.6_user-stories_Zeynep.md"],
-     "Zeynep / Görkem / Arzum",
-     "Partial: use cases, decision tables (Görkem) and user stories (Zeynep) done. "
-     "DFDs (Zeynep) and the activity diagram text (Arzum) still missing."),
+      "5.6_user-stories_Zeynep.md", "5.6_activity-diagrams_Arzum.md",
+      "5.6_DFD_Yagiz.md"],
+     "Zeynep / Görkem / Arzum / Yağız",
+     "Use cases, decision tables (Görkem), user stories (Zeynep), activity diagrams (Arzum) "
+     "and DFDs (Yağız) are in."),
     ("5.7", "Software Design",
      ["5.7_component-deployment_Batuhan.md", "5.7_state-machine_Enes.md",
       "5.7_design-patterns_Batuhan.md", "5.7_class-diagram_Erol.md"],
@@ -76,7 +77,7 @@ MANIFEST = [
     ("5.13-5.14", "Team Roles and Contribution Matrix / AI Usage Statement",
      ["5.13-5.14_report-text_Mert.md"], "Mert", None),
     ("5.15", "References",
-     [], "Arzum", "Not started. Should be assembled last, from every section's own references."),
+     ["5.15_references_Arzum.md"], "Arzum", None),
 ]
 
 
