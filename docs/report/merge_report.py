@@ -56,10 +56,10 @@ MANIFEST = [
      "and DFDs (Yağız) are in."),
     ("5.7", "Software Design",
      ["5.7_component-deployment_Batuhan.md", "5.7_state-machine_Enes.md",
-      "5.7_design-patterns_Batuhan.md", "5.7_class-diagram_Erol.md"],
+      "5.7_design-patterns_Batuhan.md", "5.7_class-diagram_Erol.md",
+      "5.7_sequence-diagrams_Enes.md"],
      "Batuhan / Enes / Erol",
-     "Partial: component, deployment, state machine, design patterns (draft) and "
-     "class diagram (Erol, PNG pending H47) done. Sequence diagram still missing."),
+     "Component, deployment, state machine, design patterns, class and sequence diagrams are in."),
     ("5.8", "Technical Architecture",
      ["5.8_architecture-stack_Batuhan.md", "5.8.3_data-model_Erol.md",
       "5.8_api-design_Batuhan.md", "5.8.5_security-privacy_Batuhan.md"],
