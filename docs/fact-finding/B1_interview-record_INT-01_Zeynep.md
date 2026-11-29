@@ -4,9 +4,9 @@
 |---|---|
 | Interview ID | INT-01 |
 | First attempt | 27 Nov 2026, face to face, with the instructor of the computer laboratory. He is not involved in lab or equipment bookings, could not answer the questions and referred us to a colleague. |
-| Date of the answers | [TBD: date of the e-mail] |
+| Date of the answers | 28 Nov 2026 (e-mail) |
 | Mode | Written interview by e-mail: the 10 questions of the INT-01 guide (Appendix B, Section 2) were sent by e-mail and answered in writing. |
-| Interviewee role (no name) | [TBD: role, e.g., research assistant in the laboratory team of the ANK building] |
+| Interviewee role (no name) | Research assistant in the laboratory team of the ANK building (the colleague the first contact referred us to) |
 | Interviewer | Zeynep |
 | Consent | The interviewee answered for the course project and agreed that the conversation can be referred to; the report names only the role. |
 | Evidence | The e-mail with the written answers (kept in the team's private folder). |
