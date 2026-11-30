@@ -1,5 +1,8 @@
-import { NavLink, Outlet } from 'react-router'
+import { useEffect, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
+import { api } from '../api/endpoints'
 import { useAuth } from '../auth/useAuth'
+import { UNREAD_CHANGED } from '../lib/unread'
 
 const CAMPUS_USER_LINKS = [
   { to: '/resources', label: 'Find resources' },
@@ -18,7 +21,9 @@ const ADMIN_LINKS = [
 /** Frame of every page after login: header, role-based navigation, page content. */
 export function Layout() {
   const { user, logout } = useAuth()
-  const links = user?.role === 'RESOURCE_ADMIN' ? ADMIN_LINKS : CAMPUS_USER_LINKS
+  const isAdmin = user?.role === 'RESOURCE_ADMIN'
+  const links = isAdmin ? ADMIN_LINKS : CAMPUS_USER_LINKS
+  const unread = useUnreadCount(!isAdmin)
 
   return (
     <div className="app">
@@ -28,6 +33,11 @@ export function Layout() {
           {links.map((link) => (
             <NavLink key={link.to} to={link.to}>
               {link.label}
+              {link.to === '/notifications' && unread > 0 && (
+                <span className="nav-count" aria-label={`${unread} unread`}>
+                  {unread}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -43,4 +53,34 @@ export function Layout() {
       </main>
     </div>
   )
+}
+
+/**
+ * Number of unread notifications for the menu (E12 with unreadOnly, one item is enough: the answer has unreadCount).
+ * Read again on every page change and when the Notifications page marks one as read.
+ */
+function useUnreadCount(enabled: boolean): number {
+  const { pathname } = useLocation()
+  const [count, setCount] = useState(0)
+  const [version, setVersion] = useState(0)
+
+  useEffect(() => {
+    const again = () => setVersion((v) => v + 1)
+    window.addEventListener(UNREAD_CHANGED, again)
+    return () => window.removeEventListener(UNREAD_CHANGED, again)
+  }, [])
+
+  useEffect(() => {
+    if (!enabled) return
+    let stale = false
+    api.notifications
+      .list({ unreadOnly: true, pageSize: 1 })
+      .then((answer) => !stale && setCount(answer.unreadCount))
+      .catch(() => {}) // The menu works without the number.
+    return () => {
+      stale = true
+    }
+  }, [enabled, pathname, version])
+
+  return enabled ? count : 0
 }
