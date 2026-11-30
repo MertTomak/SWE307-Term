@@ -404,3 +404,222 @@ input:disabled {
   height: 260px;
   background: #ffffff;
 }
+
+/* ── Shared page parts: cards, badges, plain links that look like buttons ── */
+
+.page h1 {
+  margin-top: 0;
+}
+
+.card {
+  padding: var(--space);
+  margin: 0 0 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button-link-primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0 0 var(--space);
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.resource-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.resource-title h1,
+.resource-title h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.resource-facts {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+}
+
+.type-badge,
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.type-room { background: #e3edfb; color: #1a5fb4; }
+.type-lab { background: #efe6fb; color: #6b2fbf; }
+.type-equipment { background: #fdf0dc; color: #8a4b00; }
+
+.status-pending-approval { background: #fdf0dc; color: #8a4b00; }
+.status-confirmed { background: #e3edfb; color: #1a5fb4; }
+.status-checked-in { background: #e1f5ea; color: #136c3a; }
+.status-completed { background: #ececec; color: #3c3c3c; }
+.status-cancelled { background: #ececec; color: #5f6368; }
+.status-no-show { background: var(--color-danger-bg); color: var(--color-danger); }
+.status-rejected { background: var(--color-danger-bg); color: var(--color-danger); }
+
+/* ── Find resources ───────────────────────────────────── */
+
+.field input[type='search'],
+.field input[type='number'],
+.field input[type='date'],
+.field input[type='time'],
+.field select,
+.field textarea {
+  font: inherit;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.search-form {
+  margin-bottom: var(--space);
+}
+
+.search-filters,
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.result-count {
+  color: var(--color-muted);
+  margin: 0 0 8px;
+}
+
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: var(--space);
+}
+
+/* ── Resource availability ────────────────────────────── */
+
+.day-picker {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.day-button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.day-button.selected {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.slot {
+  min-height: 44px;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.slot-free {
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.slot-booked {
+  background: #e8e8ea;
+  border: 1px solid #e8e8ea;
+  color: #8a8a8e;
+  text-decoration: line-through;
+}
+
+.slot-past {
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  color: #a0a0a4;
+}
+
+.slot:disabled {
+  opacity: 1;
+}
+
+.slot-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.slot-key {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+
+.booked-list {
+  padding-left: 20px;
+}

@@ -181,6 +181,22 @@ if __name__ == "__main__":
                       f"{r['npv']:>13,.0f}{r['roi_discounted']:>9.1f}%"
                       f"{r['payback_simple']:>8.2f}y")
 
+    print("\n5.11.15 LIBRARY EVIDENCE (30 Nov 2026): bookings/year x minutes/booking")
+    af = annuity_factor(DISCOUNT, HORIZON)
+    dev = DEV_HOURS * RATE_LOW
+    print(f"  {'case':<32}{'book/yr':>8}{'min':>5}{'h/yr':>7}{'benefit':>10}{'NPV B':>11}{'NPV A':>11}")
+    for label, bk, mn in (("Library, low", 600, 1), ("Library, middle", 1000, 1.5),
+                          ("Library, high", 1500, 2),
+                          ("Model volume, library minutes", 3900, 2),
+                          ("Earlier proposal (10 min)", 3900, 10)):
+        h = bk * mn / 60
+        b = h * RATE_LOW
+        print(f"  {label:<32}{bk:>8}{mn:>5}{h:>7.0f}{b:>10,.0f}"
+              f"{-dev + (b - OPEX_B) * af:>11,.0f}{-dev + (b - OPEX_A) * af:>11,.0f}")
+    for mn in (1, 2):
+        need = lambda opex: (dev / af + opex) / (RATE_LOW * mn / 60)
+        print(f"  break-even bookings/yr at {mn} min: B {need(OPEX_B):,.0f}   A {need(OPEX_A):,.0f}")
+
     print(f"\n5.11.11c SENSITIVITY: hourly rate {RATE_SENS:.0f} TL/h")
     high = evaluate(rate=RATE_SENS)
     print(f"  benefit/yr {high['benefit_per_year']:>12,.2f}   "

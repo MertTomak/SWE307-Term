@@ -1,0 +1,78 @@
+# CampusSlot: delivery checklist
+
+Last checked: 27 Nov 2026, 02:00, against `main`. Owner of this file: Mert.
+Final submission: **6 Dec 2026, 23:59**. Code freeze: **1 Dec**. Group registration: **30 Nov, 23:59** (no changes after).
+Grades are 0 / 50 / 100 only, so a missing mandatory part matters more than a weak one.
+
+Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verified by Mert
+
+## A. What every student must hand in (each student submits individually)
+
+| Item | Status | Note |
+|---|---|---|
+| Report PDF with 5.1–5.15 | 🟡 | `python3 docs/report/merge_report.py --pdf`. Only 5.15 is missing in the merge. |
+| Presentation (slides) | 🟡 | Template exists (Arzum). Content and Yağız's 1-minute talk notes exist. |
+| Video, 2 minutes at most | ❌ | Arzum owns it. Needs the working software. |
+| Working software | 🟡 | Backend and frontend are on `main`. Needs a demo run, README steps, demo hosting. |
+| 5.14 AI usage statement | 🟡 | Mandatory. Blank rows below. |
+| At least 8 peer-reviewed sources | 🟡 | 5.3 has 9 core sources, source 8 is unconfirmed. |
+| Every member can explain their own part | ❓ | A member who cannot may get an individual 0. Each owner rehearses. |
+
+## B. Report sections
+
+| § | Owner | Status | What is left | When |
+|---|---|---|---|---|
+| 5.1 Executive Summary | Mert | 🟡 | Narrow the sentence "no check-in, no automatic release" after the library interview; re-read after 5.12 results | 5 Dec |
+| 5.2 Problem, scope, stakeholders | Zeynep | 🟡 | Draft v1 has 16 `[TBD]` (evidence from survey and interviews) | 29 Nov |
+| 5.3 Literature review | Arzum | 🟡 | Add the library system to the comparison; confirm source 8; 10 `[TBD]` | 30 Nov |
+| 5.4 Fact-finding and requirements | Zeynep / Mert | 🟡 | Method draft done; fill the Evidence column (96 `[TBD]`); **fishbone diagram missing**; survey needs 30 answers by 28 Nov | 29 Nov |
+| 5.5 Process model, planning, FPA, COCOMO | Mert | ✅ | Re-run numbers only if Yağız's join date changes | – |
+| 5.6 Analysis models | Zeynep / Görkem / Arzum | 🟡 | Use cases, decision tables, user stories done. **DFD context, Level 0, Level 1 missing.** Activity diagram text (PNGs exist) missing in the report | 1 Dec |
+| 5.7 Software design | Batuhan / Enes / Erol | 🟡 | **Sequence diagram missing** (Enes). Class diagram PNG pending (H47) | 1 Dec |
+| 5.8 Technical architecture | Batuhan / Erol | ✅ | Open points SEC-O1/O2 are stated as open in 5.10.2 | – |
+| 5.9 Alternatives | Batuhan | ✅ | – | – |
+| 5.10 Feasibility | Mert | 🟡 | 5.10.4 (operational) waits for the survey | 29 Nov |
+| 5.11 Value and benefit | Mert | 🟡 | Replace C13–C16 with Zeynep's measured numbers (minutes per booking decides the sign of NPV); rerun model and workbook | 29 Nov |
+| 5.12 Implementation and testing | Görkem | 🟡 | Test plan done. Run `npm run test:full`, add results and screenshots | 1–3 Dec |
+| 5.13 Team roles matrix | Mert | 🟡 | Full name, student ID, section for Mert, Zeynep, Erol, Enes, Görkem, Yağız | 30 Nov |
+| 5.14 AI usage | everyone | 🟡 | Blank rows: **5.2, 5.13, Presentation and video**. Every row needs a real reviewer name | 4 Dec |
+| 5.15 References | Arzum | ❌ | Assemble last from every section's references | 4 Dec |
+
+## C. Software
+
+| Item | Status | Note |
+|---|---|---|
+| Backend on `main` (API, R1–R9, scheduler) | ✅ | Mert ran `npm run test:full` on 27 Nov: 55 of 55 passed, nothing skipped |
+| Frontend on `main` (14 pages) | ❓ | Enes reports it works against the real backend; not run by Mert |
+| QR check-in on Android Chrome | ✅ | Enes, 27 Nov |
+| QR check-in on iPhone Safari (H23, NFR-17) | ❌ | Steps in `frontend/README.md`. Needs an iPhone |
+| CI (GitHub Actions) | ❌ | Zero runs so far (H35). Check github.com/MertTomak/SWE307-Term/actions |
+| Seed password not the public default (H27) | ❌ | Görkem / Erol, before the freeze |
+| `npm audit` before the freeze (H27) | ❌ | Görkem |
+| Demo hosting on Render (H24) | ❌ | Batuhan; checklist is in the repo |
+| Manual end-to-end run: login, reserve, check in, no-show release | ❌ | Nobody has done this on `main` yet |
+| `engines: node >=22` (H42), backend port in README (H19) | 🟡 | H19 done, H42 open |
+
+## D. Team admin
+
+| Item | Status | Note |
+|---|---|---|
+| Registration Excel (Group 9) | 🟡 | Eight members are in. Missing: 8 student IDs, group name "CampusSlot" (shows "team 9"), Yağız's responsibility text. Repo link can be added. Deadline 30 Nov 23:59 |
+| H10 PM defaults D1–D4 | ✅ | Closed by Erol's merge; Zeynep confirmed on her side |
+| H29 / H30(b) KVKK open questions | 🟡 | Ask the instructor in the meeting; H30(b) is a manual check of kvkk.gov.tr |
+| Library interview and instructor meeting | 🟡 | 27 Nov, 13:00. Bring the answers to Mert for 5.1, 5.3, 5.11 |
+| Yağız's join date and agreed work | 🟡 | Provisional date 26 Nov in 5.11; replace and rerun the model |
+
+## E. Calendar
+
+| Date | Must be true |
+|---|---|
+| 27 Nov | Library and instructor interviews; survey shared; iPhone test |
+| 28 Nov 23:59 | Survey has 30 answers |
+| 29 Nov | Survey results and C13–C16 numbers to Mert; Mert updates 5.11, 5.10.4, 5.1 |
+| 30 Nov 23:59 | Registration Excel final |
+| 1 Dec | Code freeze; DFDs and sequence diagram in |
+| 1–3 Dec | Test run, screenshots, 5.12 results, usability test (NFR-15) |
+| 4 Dec | 5.14 complete; 5.15 assembled; slides final |
+| 5 Dec | Final PDF built and read end to end; video recorded; everyone checks their own part |
+| 6 Dec, 23:59 | Every student submits individually |

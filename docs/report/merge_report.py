@@ -40,25 +40,26 @@ MANIFEST = [
     ("5.1", "Executive Summary",
      ["5.1_executive-summary_Mert.md"], "Mert", None),
     ("5.2", "Problem Definition, Scope and Stakeholders",
-     [], "Zeynep", "Not started. Depends on fact-finding (survey/interviews)."),
+     ["5.2_problem-scope-stakeholders_Zeynep.md"], "Zeynep", None),
     ("5.3", "Academic Literature Review",
      ["5.3_literature-review_Arzum.md"], "Arzum", None),
     ("5.4", "Fact-Finding and Requirements Analysis",
-     ["5.4_requirements_Mert.md"], "Zeynep (PM draft)", None),
+     ["5.4_fact-finding_Zeynep.md", "5.4_requirements_Mert.md"], "Zeynep (PM draft)", None),
     ("5.5", "Software Process Model and Project Management",
      ["5.5_planning_Mert.md", "5.5_FPA-COCOMO_Mert.md"], "Mert", None),
     ("5.6", "Analysis Models",
-     ["5.6_use-cases_Gorkem.md", "5.6_decision-tables_Gorkem.md"],
-     "Zeynep / Görkem / Arzum",
-     "Partial: use cases and decision tables done (Görkem). "
-     "User stories + DFDs (Zeynep) and "
-     "activity diagram text (Arzum) still missing."),
+     ["5.6_use-cases_Gorkem.md", "5.6_decision-tables_Gorkem.md",
+      "5.6_user-stories_Zeynep.md", "5.6_activity-diagrams_Arzum.md",
+      "5.6_DFD_Yagiz.md"],
+     "Zeynep / Görkem / Arzum / Yağız",
+     "Use cases, decision tables (Görkem), user stories (Zeynep), activity diagrams (Arzum) "
+     "and DFDs (Yağız) are in."),
     ("5.7", "Software Design",
      ["5.7_component-deployment_Batuhan.md", "5.7_state-machine_Enes.md",
-      "5.7_design-patterns_Batuhan.md", "5.7_class-diagram_Erol.md"],
+      "5.7_design-patterns_Batuhan.md", "5.7_class-diagram_Erol.md",
+      "5.7_sequence-diagrams_Enes.md"],
      "Batuhan / Enes / Erol",
-     "Partial: component, deployment, state machine, design patterns (draft) and "
-     "class diagram (Erol, PNG pending H47) done. Sequence diagram still missing."),
+     "Component, deployment, state machine, design patterns, class and sequence diagrams are in."),
     ("5.8", "Technical Architecture",
      ["5.8_architecture-stack_Batuhan.md", "5.8.3_data-model_Erol.md",
       "5.8_api-design_Batuhan.md", "5.8.5_security-privacy_Batuhan.md"],
@@ -76,7 +77,7 @@ MANIFEST = [
     ("5.13-5.14", "Team Roles and Contribution Matrix / AI Usage Statement",
      ["5.13-5.14_report-text_Mert.md"], "Mert", None),
     ("5.15", "References",
-     [], "Arzum", "Not started. Should be assembled last, from every section's own references."),
+     ["5.15_references_Arzum.md"], "Arzum", None),
 ]
 
 

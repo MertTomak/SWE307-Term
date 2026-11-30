@@ -7,6 +7,8 @@ values, so the workbook can be audited and the assumptions changed in place:
   Assumptions  -- every input (sourced or PM-proposed), one row each
   CostBenefit  -- bookings, benefit, dev cost, cash flow, NPV, ROI, payback
   Sensitivity  -- NPV grid: admin minutes per booking x discount rate
+  LibraryEvidence -- 5.11.15: bookings per year and minutes per booking taken
+                  from the library interview (30 Nov 2026); NPV and break-even
 
 Cached values match docs/report/5.11_operating-costs_Mert.md and
 docs/report/5.11_cost-benefit-model_Mert.py; run with --check to verify.
@@ -268,6 +270,64 @@ def build_sensitivity(a: dict) -> Sheet:
     return sh
 
 
+LIBRARY_CASES = [
+    ("Library, low", 600, 1),
+    ("Library, middle", 1000, 1.5),
+    ("Library, high", 1500, 2),
+    ("Model volume, library minutes", 3900, 2),
+    ("Earlier proposal (10 min)", 3900, 10),
+]
+
+
+def build_library(a: dict) -> tuple[Sheet, dict]:
+    """5.11.15: the same NPV as CostBenefit, but bookings per year and minutes per
+    booking are typed in per row instead of coming from Assumptions."""
+    sh = Sheet("LibraryEvidence")
+    sh.width(1, 34)
+    for c in range(2, 8):
+        sh.width(c, 18)
+    sh.set_text(1, 1, "5.11.15 -- library interview, 30 Nov 2026 (one staff member, not records)", bold=True)
+    sh.set_text(2, 1, "Change the yellow-case inputs in columns B and C; rate, costs and discount come from Assumptions.")
+    for j, h in enumerate(["Case", "Bookings/year", "Minutes/booking", "Staff hours/year",
+                           "Benefit TL/year", "NPV Scenario B", "NPV Scenario A"]):
+        sh.set_text(4, 1 + j, h, bold=True)
+    af = sum(1 / (1 + a["discount"]) ** t for t in (1, 2, 3))
+    dev = (a["members"] * a["days"] + a["late_members"] * a["late_days"]) \
+        * a["hours_per_day"] * a["rate"]
+    opex_a = 18469.33
+    AF = ("(1/(1+Assumptions!$B$7)+1/(1+Assumptions!$B$7)^2"
+          "+1/(1+Assumptions!$B$7)^3)")
+    out = {}
+    for i, (label, bookings, minutes) in enumerate(LIBRARY_CASES):
+        r = 5 + i
+        hours = bookings * minutes / 60
+        benefit = hours * a["rate"]
+        npv_b = -dev + (benefit - a["opex_b"]) * af
+        npv_a = -dev + (benefit - opex_a) * af
+        sh.set_text(r, 1, label)
+        sh.set_number(r, 2, bookings)
+        sh.set_number(r, 3, minutes)
+        sh.set_formula(r, 4, f"B{r}*C{r}/60", hours)
+        sh.set_formula(r, 5, f"D{r}*Assumptions!$B$3", benefit)
+        sh.set_formula(r, 6, f"-CostBenefit!$B$7+(E{r}-Assumptions!$B$6)*{AF}", npv_b)
+        sh.set_formula(r, 7, f"-CostBenefit!$B$7+(E{r}-Assumptions!$B$5)*{AF}", npv_a)
+        out[label] = (benefit, npv_b, npv_a)
+    sh.set_text(11, 1, "Break-even bookings per year", bold=True)
+    sh.set_text(12, 1, "Minutes/booking")
+    sh.set_text(12, 2, "Scenario B")
+    sh.set_text(12, 3, "Scenario A")
+    for k, minutes in enumerate((1, 2)):
+        r = 13 + k
+        sh.set_number(r, 1, minutes)
+        for col, key, opex in ((2, "$B$6", a["opex_b"]), (3, "$B$5", opex_a)):
+            val = (dev / af + opex) / (a["rate"] * minutes / 60)
+            f = (f"(CostBenefit!$B$7/{AF}+Assumptions!{key})"
+                 f"/(Assumptions!$B$3*$A{r}/60)")
+            sh.set_formula(r, col, f, val)
+            out[f"breakeven_{minutes}_{'B' if col == 2 else 'A'}"] = val
+    return sh, out
+
+
 def workbook_xml(sheet_names: list[str]) -> str:
     sheets = "".join(
         f'<sheet name="{esc(n)}" sheetId="{i + 1}" r:id="rId{i + 1}"/>'
@@ -354,7 +414,8 @@ def build(check: bool = False):
     sh_assumptions = build_assumptions()
     sh_cb, results = build_cost_benefit(ASSUMPTIONS)
     sh_sens = build_sensitivity(ASSUMPTIONS)
-    sheets = [sh_assumptions, sh_cb, sh_sens]
+    sh_lib, lib = build_library(ASSUMPTIONS)
+    sheets = [sh_assumptions, sh_cb, sh_sens, sh_lib]
 
     if check:
         expected = dict(bookings=3900, admin_h=650.0, benefit=116174.50,
@@ -366,6 +427,20 @@ def build(check: bool = False):
             got = results[k]
             if abs(got - exp) > max(0.5, abs(exp) * 0.001):
                 print(f"MISMATCH {k}: workbook={got:.4f} report={exp}")
+                ok = False
+        lib_expected = {"Library, low": (-177627, -105129),
+                        "Library, middle": (-173141, -100642),
+                        "Library, high": (-165663, -93164),
+                        "Model volume, library minutes": (-141735, -69236),
+                        "Earlier proposal (10 min)": (13799, 86298)}
+        for k, (eb, ea) in lib_expected.items():
+            if abs(lib[k][1] - eb) > 1 or abs(lib[k][2] - ea) > 1:
+                print(f"MISMATCH {k}: workbook={lib[k][1]:.0f}/{lib[k][2]:.0f} report={eb}/{ea}")
+                ok = False
+        for k, exp in (("breakeven_2_B", 18116), ("breakeven_1_B", 36232),
+                       ("breakeven_2_A", 10844), ("breakeven_1_A", 21689)):
+            if abs(lib[k] - exp) > 1:
+                print(f"MISMATCH {k}: workbook={lib[k]:.0f} report={exp}")
                 ok = False
         print("All figures match the report." if ok else
               "Mismatches found -- fix before committing.")
