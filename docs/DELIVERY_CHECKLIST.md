@@ -1,7 +1,7 @@
 # CampusSlot: delivery checklist
 
 Last checked: 27 Nov 2026, 02:00, against `main`. Owner of this file: Mert.
-Final submission: **6 Dec 2026, 23:59**. Code freeze: **1 Dec**. Group registration: **30 Nov, 23:59** (no changes after).
+Final submission: **6 Dec 2026, 23:59**. Code freeze: **2 Dec** (moved from 1 Dec on 30 Nov, H50). Group registration: **30 Nov, 23:59** (no changes after).
 Grades are 0 / 50 / 100 only, so a missing mandatory part matters more than a weak one.
 
 Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verified by Mert
@@ -71,7 +71,8 @@ Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verif
 | 28 Nov 23:59 | Survey has 30 answers |
 | 29 Nov | Survey results and C13–C16 numbers to Mert; Mert updates 5.11, 5.10.4, 5.1 |
 | 30 Nov 23:59 | Registration Excel final |
-| 1 Dec | Code freeze; DFDs and sequence diagram in |
+| 1 Dec | DFDs and sequence diagram in (done) |
+| 2 Dec | Code freeze: all 12 screens built or marked as skeleton in the report |
 | 1–3 Dec | Test run, screenshots, 5.12 results, usability test (NFR-15) |
 | 4 Dec | 5.14 complete; 5.15 assembled; slides final |
 | 5 Dec | Final PDF built and read end to end; video recorded; everyone checks their own part |
