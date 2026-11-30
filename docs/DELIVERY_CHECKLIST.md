@@ -33,7 +33,7 @@ Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verif
 | 5.9 Alternatives | Batuhan | ✅ | – | – |
 | 5.10 Feasibility | Mert | 🟡 | 5.10.4 (operational) waits for the survey | 29 Nov |
 | 5.11 Value and benefit | Mert | 🟡 | Replace C13–C16 with Zeynep's measured numbers (minutes per booking decides the sign of NPV); rerun model and workbook | 29 Nov |
-| 5.12 Implementation and testing | Görkem | 🟡 | Test plan done. Run `npm run test:full`, add results and screenshots | 1–3 Dec |
+| 5.12 Implementation and testing | Görkem | 🟡 | Test plan done. k6 load test script for TC-48 done (PR #11). ST-01–ST-15 pre-checked 28 Nov, all passed (H27). To do: formal run (`npm run test:full`, manual cases, k6 on the demo), results and screenshots. Manual cases on the six skeleton screens (H50) are tested through the API if the screens are not ready, and 5.12 says so | 1–3 Dec |
 | 5.13 Team roles matrix | Mert | 🟡 | Full name, student ID, section for Mert, Zeynep, Erol, Enes, Görkem, Yağız | 30 Nov |
 | 5.14 AI usage | everyone | 🟡 | Blank rows: **5.2, 5.13, Presentation and video**. Every row needs a real reviewer name | 4 Dec |
 | 5.15 References | Arzum | ❌ | Assemble last from every section's references | 4 Dec |
@@ -46,9 +46,9 @@ Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verif
 | Frontend on `main` (14 pages) | ❓ | Enes reports it works against the real backend; not run by Mert |
 | QR check-in on Android Chrome | ✅ | Enes, 27 Nov |
 | QR check-in on iPhone Safari (H23, NFR-17) | ❌ | Steps in `frontend/README.md`. Needs an iPhone |
-| CI (GitHub Actions) | ❌ | Zero runs so far (H35). Check github.com/MertTomak/SWE307-Term/actions |
-| Seed password not the public default (H27) | ❌ | Görkem / Erol, before the freeze |
-| `npm audit` before the freeze (H27) | ❌ | Görkem |
+| CI (GitHub Actions) | ❌ | Still zero runs after the 29 Nov merges (H35). The workflow itself works: unchanged, it passes 55/55 on PostgreSQL 16 in Görkem's fork. Only the repo owner can fix it: Settings → Actions → General |
+| Seed password (H27) | ✅ | Team decision 28 Nov: the demo keeps the known password (fictional data, reseeded on the presentation morning). Open: 5.8.5 (A02, SEC-O4) and `DEPLOY.md` still say "secret" (Batuhan) |
+| `npm audit` before the freeze (H27) | ✅ | 0 vulnerabilities in backend and frontend (PR #8, merged 29 Nov) |
 | Demo hosting on Render (H24) | ❌ | Batuhan; checklist is in the repo |
 | Manual end-to-end run: login, reserve, check in, no-show release | ❌ | Nobody has done this on `main` yet |
 | `engines: node >=22` (H42), backend port in README (H19) | 🟡 | H19 done, H42 open |
