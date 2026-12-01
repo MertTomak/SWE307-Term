@@ -12,7 +12,8 @@ export interface PenaltyDecision {
  * `noShowsInWindow`: the user's NO_SHOW reservations whose start is in the last
  * 30 days (API-A7), including the one just recorded. A user who already has a
  * running penalty does not get a second one (DT2-6).
- * Open point H09: whether no-shows that already caused a penalty count again.
+ * H09 (decided by Erol, 1 Dec): no-shows that already caused a penalty count again while
+ * they are inside the 30 days; the counter does not reset when a penalty ends.
  */
 export function decidePenalty(noShowsInWindow: number, hasRunningPenalty: boolean, now: Date): PenaltyDecision | null {
   if (hasRunningPenalty || noShowsInWindow < NO_SHOWS_FOR_PENALTY) return null;

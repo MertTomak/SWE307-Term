@@ -1103,3 +1103,314 @@ button.notification {
   white-space: nowrap;
   font-size: 0.72rem;
 }
+
+/* ── Admin screens (5.7_ui-06 … 5.7_ui-09) ──────────── */
+
+.button-wide {
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+/* Light blue button of the design ("QR & code", "Activate", "Export report"). */
+.button-soft {
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid var(--blue-50);
+  border-radius: var(--radius);
+  background: var(--blue-50);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.card-actions.two-buttons > button,
+.card-actions.three-buttons > button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-ok { background: var(--green-50); color: var(--green); }
+.pill-danger { background: var(--red-50); color: var(--red); }
+.pill-muted { background: #e9edf3; color: #4a5568; }
+
+.badge-line {
+  margin: 8px 0 0;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #d7e0ec;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip.chip-on {
+  border-color: var(--blue);
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+.chip-input {
+  flex: 1 1 160px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #d7e0ec;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.resource-form .section-title {
+  margin-top: 0;
+}
+
+.resource-admin-card .resource-form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.reject-field {
+  margin: 14px 0 0;
+}
+
+.reject-field label {
+  color: var(--red);
+}
+
+.reject-field textarea {
+  border-color: #f2a7a7;
+}
+
+/* Door sign: QR code and the 6-digit code (UC-07). */
+.door-codes {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.door-qr svg {
+  width: 220px;
+  height: 220px;
+  background: #ffffff;
+}
+
+.door-code-label {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+}
+
+.door-code {
+  margin: 4px 0 8px;
+  color: var(--navy);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Penalties (5.7_ui-09). */
+.penalty-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.avatar.avatar-small {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.penalty-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.penalty-foot .when {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.penalty-foot .link-button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.detail-list dt {
+  color: var(--color-muted);
+}
+
+.detail-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Reports (5.7_ui-08). */
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.stat-card strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.stat-blue { color: var(--blue); }
+.stat-red { color: var(--red); }
+
+.report-table {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.report-table th,
+.report-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.report-table thead th {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.report-table tbody th {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.report-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.type-dot {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.cell-sub {
+  display: block;
+  font-weight: 400;
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  min-width: 60px;
+  border-radius: 4px;
+  background: #e6edf7;
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+.bar-value {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .stat-card strong {
+    font-size: 1.9rem;
+  }
+
+  .report-table {
+    font-size: 0.82rem;
+  }
+}
+
+/* Printing a door sign prints only that card. */
+@media print {
+  body.printing-door-sign .app-header,
+  body.printing-door-sign .tab-bar,
+  body.printing-door-sign .no-print,
+  body.printing-door-sign .app-main > .page > :not(.resource-list),
+  body.printing-door-sign .resource-list > li:not(.print-target) {
+    display: none !important;
+  }
+
+  body.printing-door-sign .print-target {
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+/* Wide tables scroll inside their card on a phone, never the whole page. */
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 -4px;
+}
+
+.card-actions.two-buttons > button,
+.card-actions.three-buttons > button {
+  padding-left: 8px;
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+.card-actions.three-buttons > button {
+  font-size: 0.95rem;
+}
