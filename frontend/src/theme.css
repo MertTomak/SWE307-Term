@@ -1,0 +1,1105 @@
+/* Look of Arzum's design (docs/diagrams/5.7_ui-*_Arzum.png, Figma "CampusSlot").
+   Loaded after index.css (main.tsx): index.css keeps the layout rules of the skeleton,
+   this file sets the colours, the shapes and the parts that only the design has.
+   Mobile first: the design is drawn for a phone; on a wide screen the content stays in a centred column. */
+
+:root {
+  --navy-900: #0b2a5b;
+  --navy: #0f2350;
+  --blue: #1f5fbf;
+  --blue-50: #e8f0fc;
+  --teal: #14b8a6;
+  --green: #0f7a43;
+  --green-50: #dcf5e8;
+  --amber: #9a5b00;
+  --amber-50: #fdf0d5;
+  --purple: #6b2fbf;
+  --purple-50: #efe7fc;
+  --red: #c62828;
+  --red-50: #fde8e8;
+
+  --color-bg: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-text: #1b2a45;
+  --color-muted: #6b7a90;
+  --color-border: #dfe6f0;
+  --color-accent: var(--blue);
+  --color-danger: var(--red);
+  --color-danger-bg: var(--red-50);
+  --radius: 12px;
+  --radius-card: 16px;
+
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* ── Header and tab bar ─────────────────────────────── */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: block;
+  padding: 18px 16px;
+  border: 0;
+  background: linear-gradient(115deg, var(--navy-900) 0%, #123a80 55%, var(--blue) 100%);
+  color: #ffffff;
+}
+
+.app-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.header-title {
+  flex: 1;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header-back,
+.header-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+}
+
+.header-bell {
+  position: relative;
+  display: inline-flex;
+  padding: 6px;
+  color: #ffffff;
+}
+
+.bell-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid #ffffff;
+  border-radius: 9px;
+  background: #e53935;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.admin-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.app-main {
+  max-width: 640px;
+  padding: 20px 16px 104px; /* room for the tab bar */
+}
+
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 4px env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.tab-link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  max-width: 160px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 2px 12px;
+  color: #7a8699;
+  font-size: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tab-link.active {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.tab-link.active::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  width: 36px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--blue);
+}
+
+/* ── Cards, buttons, badges ─────────────────────────── */
+
+.card {
+  padding: 16px;
+  margin: 0 0 12px;
+  border: 1px solid #e3e9f2;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(15, 35, 80, 0.04);
+}
+
+.page > p:first-child {
+  margin-top: 0;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger,
+.button-link {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.button-primary {
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.button-secondary {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--navy);
+}
+
+.button-danger {
+  border: 1.5px solid #f2a7a7;
+  background: var(--color-surface);
+  color: var(--red);
+}
+
+.button-danger-solid {
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid #e53935;
+  border-radius: var(--radius);
+  background: #e53935;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.button-link {
+  border: 1px solid var(--color-border);
+  color: var(--navy);
+}
+
+.button-link-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.button-small {
+  min-height: 38px;
+  padding: 6px 16px;
+}
+
+.link-button {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.type-badge,
+.status-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.type-room { background: var(--blue-50); color: var(--blue); }
+.type-lab { background: var(--purple-50); color: var(--purple); }
+.type-equipment { background: var(--amber-50); color: var(--amber); }
+
+.status-pending-approval { background: var(--amber-50); color: var(--amber); }
+.status-confirmed { background: var(--green-50); color: var(--green); }
+.status-checked-in { background: var(--blue-50); color: var(--blue); }
+.status-completed { background: #e9edf3; color: #4a5568; }
+.status-cancelled { background: #e9edf3; color: #6b7a90; }
+.status-no-show { background: var(--red-50); color: var(--red); }
+.status-rejected { background: var(--red-50); color: var(--red); }
+
+.note-ok { color: var(--green); }
+.note-info { color: var(--blue); }
+.note-warning { color: var(--amber); }
+.note-danger { color: var(--red); }
+
+.alert-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #f5c2c2;
+  border-radius: var(--radius);
+  background: var(--red-50);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.info-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid #cfdcf3;
+  border-radius: var(--radius);
+  background: #eef4fd;
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+
+.info-box .icon {
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.info-box-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.form-error {
+  border-radius: var(--radius);
+}
+
+/* ── Form fields ────────────────────────────────────── */
+
+.field label,
+.field legend {
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.field input[type='text'],
+.field input[type='email'],
+.field input[type='password'],
+.field input[type='search'],
+.field input[type='number'],
+.field input[type='date'],
+.field input[type='time'],
+.field input:not([type]),
+.field select,
+.field textarea {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #d7e0ec;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9aa7b9;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon > .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a97aa;
+  pointer-events: none;
+}
+
+.field .input-with-icon input {
+  width: 100%;
+  padding-left: 42px;
+}
+
+/* A select that looks like the design's rounded filter buttons ("Type ▾"). */
+.chip-select {
+  appearance: none;
+  min-height: 40px;
+  padding: 8px 34px 8px 16px;
+  border: 1px solid #d7e0ec;
+  border-radius: 999px;
+  background: var(--color-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230f2350' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-select.chip-on {
+  border-color: #9dbbea;
+  background-color: var(--blue-50);
+  color: var(--blue);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+/* Two or three choices side by side (Upcoming / Past, Student / Academic Staff). */
+.segmented,
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 16px;
+  border-radius: var(--radius);
+  background: #e6edf7;
+}
+
+.segmented label,
+.tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label:has(input:checked),
+.tab.selected {
+  background: var(--color-surface);
+  color: var(--blue);
+  box-shadow: 0 1px 3px rgba(15, 35, 80, 0.12);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+}
+
+/* ── Log in and Register (5.7_ui-01, 5.7_ui-10) ─────── */
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 40px 24px 32px;
+  background: #ffffff;
+}
+
+.auth-page-login {
+  padding-top: 72px;
+}
+
+/* The light circle at the top right is only on the Log in design. */
+.auth-page-login::before {
+  content: '';
+  position: absolute;
+  top: -110px;
+  right: -110px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: var(--blue-50);
+}
+
+.auth-card {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.auth-logo {
+  display: block;
+  width: 210px;
+  height: auto;
+  margin: 0 0 40px;
+}
+
+.auth-card h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+}
+
+.auth-lead {
+  margin: 0 0 28px;
+  color: var(--color-muted);
+}
+
+.auth-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.auth-head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.auth-head a {
+  display: inline-flex;
+  color: var(--navy);
+}
+
+.auth-card .button-primary {
+  margin-top: 8px;
+}
+
+.auth-card .privacy-notice {
+  max-height: 150px;
+}
+
+.auth-switch a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (min-width: 720px) {
+  .auth-page {
+    padding-top: 96px;
+  }
+
+  .auth-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}
+
+/* ── Search, availability, reserve (5.7_ui-02, 5.7_ui-03) ── */
+
+.search-form {
+  margin: 0;
+}
+
+.search-form .field {
+  margin-bottom: 12px;
+}
+
+.resource-summary {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.type-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+
+.resource-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.resource-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.resource-title h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.resource-title h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resource-facts {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.resource-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.free-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #0f9d58;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.free-link::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #12a150;
+}
+
+.result-count {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.section-title {
+  margin: 20px 0 2px;
+  font-size: 1.15rem;
+}
+
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+
+.day-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 8px 0;
+  border: 1px solid #d7e0ec;
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--navy);
+}
+
+.day-button small {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.day-button strong {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.day-button.selected {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.day-button.selected small {
+  color: #dbe7fb;
+}
+
+.slot-grid {
+  gap: 10px;
+}
+
+.slot {
+  min-height: 44px;
+  border: 1px solid #c9d6ea;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.slot-free:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.slot-booked,
+.slot-past {
+  border-color: #eef2f7;
+  background: #eef2f7;
+  color: #a7b3c4;
+  text-decoration: none;
+}
+
+.slot:disabled {
+  opacity: 1;
+}
+
+.slot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  color: var(--color-muted);
+}
+
+.slot-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot-key {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.slot-key.slot-free {
+  border: 1px solid #c9d6ea;
+  background: #ffffff;
+}
+
+.slot-key.slot-booked {
+  background: #eef2f7;
+}
+
+.slot-key.slot-teal {
+  background: var(--teal);
+}
+
+.time-row .field input {
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* ── Check in (5.7_ui-05) ───────────────────────────── */
+
+.checkin-page {
+  max-width: none;
+}
+
+.qr-scanner {
+  border-radius: var(--radius-card);
+  background: #0e1a2f;
+}
+
+/* Four white corners and a teal line, as in the design. They only show where to hold the code. */
+.qr-frame {
+  inset: 16% 24% 24%;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(#fff, #fff) top left / 30px 3px,
+    linear-gradient(#fff, #fff) top left / 3px 30px,
+    linear-gradient(#fff, #fff) top right / 30px 3px,
+    linear-gradient(#fff, #fff) top right / 3px 30px,
+    linear-gradient(#fff, #fff) bottom left / 30px 3px,
+    linear-gradient(#fff, #fff) bottom left / 3px 30px,
+    linear-gradient(#fff, #fff) bottom right / 30px 3px,
+    linear-gradient(#fff, #fff) bottom right / 3px 30px;
+  background-repeat: no-repeat;
+}
+
+.qr-frame::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+.qr-caption {
+  background: transparent;
+  color: #c9d4e5;
+}
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.divider-or::before,
+.divider-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Six boxes for the door code. One real input lies on top of them (see CheckInPage). */
+.code-boxes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.code-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  border: 1px solid #d7e0ec;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--navy);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.code-box.current {
+  border: 2px solid var(--blue);
+}
+
+.code-boxes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px; /* no zoom on iPhone */
+}
+
+.checkin-success {
+  border-radius: var(--radius-card);
+}
+
+/* ── My reservations (5.7_ui-04) ────────────────────── */
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--color-muted);
+}
+
+.reservation-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.reservation-card .card-actions {
+  margin-top: 10px;
+}
+
+.reservation-card .note-ok,
+.reservation-card .note-info,
+.reservation-card .note-warning,
+.reservation-card .note-danger {
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+
+.chip-row .counter-line {
+  align-self: center;
+  margin: 0 0 0 auto;
+}
+
+.counter-line {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Notifications (5.7_ui-11) ──────────────────────── */
+
+.notification-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 16px 16px 14px;
+  border: 1px solid #e3e9f2;
+  border-left: 1px solid #e3e9f2;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+button.notification {
+  cursor: pointer;
+}
+
+.notification.unread {
+  background: var(--color-surface);
+}
+
+.notice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.tone-ok .notice-icon { background: var(--green-50); color: var(--green); }
+.tone-info .notice-icon { background: var(--blue-50); color: var(--blue); }
+.tone-warning .notice-icon { background: var(--amber-50); color: var(--amber); }
+.tone-danger .notice-icon { background: var(--red-50); color: var(--red); }
+
+.notice-body {
+  flex: 1;
+  min-width: 0;
+  padding-right: 64px;
+}
+
+.notice-title,
+.notice-text {
+  display: block;
+}
+
+.notice-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.notice-text {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.notice-time {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: #8a97aa;
+  font-size: 0.8rem;
+}
+
+.unread-dot {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+/* ── Profile (5.7_ui-12) ────────────────────────────── */
+
+.profile-card {
+  text-align: center;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.profile-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.profile-card p {
+  margin: 2px 0 8px;
+  color: var(--color-muted);
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.progress {
+  height: 8px;
+  margin: 10px 0 8px;
+  border-radius: 4px;
+  background: #e6edf7;
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+.status-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.status-card p {
+  margin: 0;
+}
+
+.status-card strong {
+  display: block;
+}
+
+.status-card.ok {
+  border-color: #bfe8d0;
+}
+
+.status-card.ok .icon {
+  color: var(--green);
+}
+
+.status-card.ok strong {
+  color: var(--green);
+}
+
+.status-card.blocked {
+  border-color: #f5c2c2;
+}
+
+.status-card.blocked .icon,
+.status-card.blocked strong {
+  color: var(--red);
+}
+
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.row-link span {
+  flex: 1;
+}
+
+.row-link .icon:last-child {
+  color: #9aa7b9;
+}
+
+/* Date and time fields: the design shows only the icon on the left. Chrome's own picker button is made
+   invisible and stretched over the whole field, so a tap anywhere on the field still opens the picker. */
+.input-with-icon input[type='date'],
+.input-with-icon input[type='time'] {
+  position: relative;
+}
+
+.input-with-icon input[type='date']::-webkit-calendar-picker-indicator,
+.input-with-icon input[type='time']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#res-time-message {
+  margin: -8px 0 16px;
+}
+
+.tab-link span {
+  white-space: nowrap;
+  font-size: 0.72rem;
+}

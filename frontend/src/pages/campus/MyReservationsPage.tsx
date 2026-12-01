@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../../api/endpoints'
 import type { MeResponse, Page, ReservationDto, ReservationStatus } from '../../api/types'
+import { Icon } from '../../components/Icon'
 import { StatusBadge } from '../../components/StatusBadge'
 import { messageOf, STATUS_LABELS } from '../../lib/labels'
-import { formatDateTime, formatTime } from '../../lib/time'
+import { formatDateTime, formatSlot, formatTime } from '../../lib/time'
 
 // UC-10 My reservations · UC-04 Cancel · E08 api.reservations.mine · E10 api.reservations.cancel · E03 api.auth.me
 // FR-23 to FR-27, FR-43 · design: 5.7_ui-04-my-reservations_Arzum.png · tests: TC-24, TC-27, TC-29
@@ -86,18 +87,13 @@ export default function MyReservationsPage() {
 
   return (
     <section className="page">
-      <h1>My reservations</h1>
-
       {me?.activePenalty && (
-        <div className="form-error" role="alert">
-          <strong>You cannot make new reservations until {formatDateTime(me.activePenalty.endsAt)}.</strong>{' '}
-          {me.activePenalty.reason}
+        <div className="alert-banner" role="alert">
+          <Icon name="alert" />
+          <span>
+            {me.activePenalty.reason}: booking blocked until {formatDateTime(me.activePenalty.endsAt)} (R9)
+          </span>
         </div>
-      )}
-      {me && me.activeReservationLimit !== null && (
-        <p className="field-hint">
-          Active reservations: {me.activeReservationCount} of {me.activeReservationLimit}
-        </p>
       )}
 
       <div className="tabs" role="tablist" aria-label="Which reservations">
@@ -115,9 +111,16 @@ export default function MyReservationsPage() {
         ))}
       </div>
 
-      <div className="field status-filter">
-        <label htmlFor="status-filter">Status</label>
-        <select id="status-filter" value={status ?? ''} onChange={(e) => update({ status: e.target.value, page: '' })}>
+      <div className="chip-row">
+        <label htmlFor="status-filter" className="visually-hidden">
+          Status
+        </label>
+        <select
+          id="status-filter"
+          className={status ? 'chip-select chip-on' : 'chip-select'}
+          value={status ?? ''}
+          onChange={(e) => update({ status: e.target.value, page: '' })}
+        >
           <option value="">Any status</option>
           {tabStatuses.map((value) => (
             <option key={value} value={value}>
@@ -125,6 +128,11 @@ export default function MyReservationsPage() {
             </option>
           ))}
         </select>
+        {me && me.activeReservationLimit !== null && (
+          <span className="counter-line">
+            Active: {me.activeReservationCount} of {me.activeReservationLimit}
+          </span>
+        )}
       </div>
 
       {error && (
@@ -195,20 +203,26 @@ function ReservationCard({ reservation, now, onCancelled }: { reservation: Reser
   }
 
   return (
-    <li className="card">
+    <li className="card reservation-card">
       <div className="resource-title">
         <h2>{reservation.resource.name}</h2>
         <StatusBadge status={reservation.status} />
       </div>
-      <p className="resource-facts">
-        {formatDateTime(reservation.startTime)}–{formatTime(reservation.endTime)} · {reservation.resource.location}
+      <p className="when">
+        <Icon name="clock" size={18} />
+        {formatSlot(reservation.startTime, reservation.endTime, now)}
       </p>
-      {reservation.purpose && <p>{reservation.purpose}</p>}
+      <p className="resource-facts">
+        {reservation.resource.location}
+        {reservation.purpose && ` · ${reservation.purpose}`}
+      </p>
 
-      {reservation.status === 'PENDING_APPROVAL' && <p className="note-warning">Waiting for the Resource Admin’s approval.</p>}
-      {reservation.checkIn && <p className="note-ok">
+      {reservation.status === 'PENDING_APPROVAL' && <p className="note-warning">Waiting for admin approval</p>}
+      {reservation.checkIn && (
+        <p className="note-info">
           Checked in at {formatTime(reservation.checkIn.checkedInAt)} ({reservation.checkIn.method === 'QR_SCAN' ? 'QR code' : 'door code'})
-        </p>}
+        </p>
+      )}
       {reservation.status === 'REJECTED' && reservation.rejectionReason && (
         <p className="note-danger">Reason: {reservation.rejectionReason}</p>
       )}
@@ -233,7 +247,7 @@ function ReservationCard({ reservation, now, onCancelled }: { reservation: Reser
       {cancellable && confirming && (
         <div className="card-actions">
           <span>Cancel this reservation?</span>
-          <button type="button" className="button-danger" onClick={cancel} disabled={sending}>
+          <button type="button" className="button-danger-solid" onClick={cancel} disabled={sending}>
             {sending ? 'Cancelling…' : 'Yes, cancel'}
           </button>
           <button type="button" className="button-secondary" onClick={() => setConfirming(false)} disabled={sending}>

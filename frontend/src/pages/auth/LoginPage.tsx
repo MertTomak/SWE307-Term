@@ -5,7 +5,7 @@ import { homePathFor } from '../../auth/roles'
 import { useAuth } from '../../auth/useAuth'
 import { TextField } from '../../components/TextField'
 
-// UC-01 Log in · E02 api.auth.login (through useAuth().login) · FR-04
+// UC-01 Log in · E02 api.auth.login (through useAuth().login) · FR-04 · design: 5.7_ui-01-login_Arzum.png
 
 /**
  * RequireRole sends a logged-out user here with `state.from` = the page they wanted.
@@ -56,17 +56,20 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="auth-page">
+    <main className="auth-page auth-page-login">
       <div className="auth-card">
-        <p className="auth-brand">CampusSlot</p>
-        <h1>Log in</h1>
+        <img className="auth-logo" src="/logo-horizontal.svg" alt="CampusSlot, Campus Resource Reservation" width={210} height={51} />
+        <h1>Welcome back</h1>
+        <p className="auth-lead">Sign in to reserve rooms, labs and equipment.</p>
 
         <form onSubmit={handleSubmit} noValidate>
           <TextField
-            label="E-mail"
+            label="Email"
             type="email"
             autoComplete="email"
             inputMode="email"
+            icon="mail"
+            placeholder="name@university.edu"
             value={email}
             onChange={setEmail}
             disabled={submitting}
@@ -75,6 +78,8 @@ export default function LoginPage() {
             label="Password"
             type="password"
             autoComplete="current-password"
+            icon="lock"
+            placeholder="Enter your password"
             value={password}
             onChange={setPassword}
             disabled={submitting}
@@ -92,7 +97,7 @@ export default function LoginPage() {
         </form>
 
         <p className="auth-switch">
-          New here? <Link to="/register">Create an account</Link>
+          New here? <Link to="/register">Create account</Link>
         </p>
       </div>
     </main>

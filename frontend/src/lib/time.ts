@@ -87,3 +87,20 @@ const dayLabelFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekd
 export function formatDay(day: string): string {
   return dayLabelFormat.format(new Date(`${day}T00:00:00Z`))
 }
+
+const weekdayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short' })
+
+/** "2026-11-24" → { weekday: "Tue", date: "24" }, for the day buttons of the availability page. */
+export function dayParts(day: string): { weekday: string; date: string } {
+  return { weekday: weekdayFormat.format(new Date(`${day}T00:00:00Z`)), date: String(Number(day.slice(8, 10))) }
+}
+
+const shortDayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, day: 'numeric', month: 'short' })
+
+/** "Today · 09:00 – 11:00", "Tomorrow · …" or "26 Nov · …", as on the reservation cards of the design. */
+export function formatSlot(startIso: string, endIso: string, now: number): string {
+  const today = campusToday(new Date(now))
+  const day = campusToday(new Date(startIso))
+  const label = day === today ? 'Today' : day === addDays(today, 1) ? 'Tomorrow' : shortDayFormat.format(new Date(startIso))
+  return `${label} · ${formatTime(startIso)} – ${formatTime(endIso)}`
+}

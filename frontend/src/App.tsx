@@ -12,6 +12,7 @@ import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import MyReservationsPage from './pages/campus/MyReservationsPage'
 import NewReservationPage from './pages/campus/NewReservationPage'
+import ProfilePage from './pages/campus/ProfilePage'
 import HomeRedirect from './pages/shared/HomeRedirect'
 import NotFoundPage from './pages/shared/NotFoundPage'
 import NotificationsPage from './pages/shared/NotificationsPage'
@@ -49,6 +50,7 @@ export default function App() {
               <Route element={<RequireRole roles={CAMPUS_USER_ROLES} />}>
                 <Route path="reservations/new" element={<NewReservationPage />} />
                 <Route path="my-reservations" element={<MyReservationsPage />} />
+                <Route path="profile" element={<ProfilePage />} />
                 <Route path="check-in" element={<Suspense fallback={loading}><CheckInPage /></Suspense>} />
               </Route>
 
