@@ -12,7 +12,7 @@ Aim: to check, on site, whether rooms and labs that are reserved or scheduled ar
 | Observation ID | OBS-01 |
 | Date | Wednesday 2 Dec 2026 |
 | Time (start – end) | 14:00 – 15:00 |
-| Building / floor / corridor | ANK building, 2nd floor; observed from a table opposite the group rooms |
+| Building / floor / corridor | ANK building, 2nd floor, library group study rooms; observed from a table opposite them |
 | Rooms observed | 4 rooms that could be seen from the table |
 | Source of booking information | The university library's group study room web page and its room booking service (DOC-10), which, according to the observer, show which rooms are booked at which hours |
 | How this form was filled | No written notes or photographs were made during the session. The observer answered the form's questions from memory on 3 Dec 2026, the day after the session; the form is the record of those answers. |
@@ -35,7 +35,7 @@ The observer followed these rules: nobody was approached, no names or faces were
 | R-3 | ROOM (same) | 6–8 | N | Library group study room page and booking service (DOC-10) |
 | R-4 | ROOM (same) | 6–8 | N | Library group study room page and booking service (DOC-10) |
 
-These are group study rooms of the kind the library page describes (DOC-10), so they fall under the library's own booking system, which is out of scope for CampusSlot (5.2.3). The observer gave one capacity ("6–8 people") for all four rooms. There was no laboratory among the rooms.
+The observer confirmed that these are library group study rooms on the 2nd floor, so they fall under the library's own booking system, which is out of scope for CampusSlot (5.2.3). The observer gave one capacity ("6–8 people") for all four rooms. There was no laboratory among the rooms.
 
 ## 4. Snapshot table
 
