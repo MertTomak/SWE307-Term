@@ -2,7 +2,7 @@
 
 Fact-finding technique: direct (non-participant) observation
 Duration: 1 hour
-Observer: Zeynep [surname TBD]
+Observer: Zeynep
 Aim: to check, on site, whether rooms and labs that are reserved or scheduled are actually used, and whether students look for free places.
 
 ## 1. Session details
@@ -10,11 +10,11 @@ Aim: to check, on site, whether rooms and labs that are reserved or scheduled ar
 | Field | Value |
 |---|---|
 | Observation ID | OBS-01 |
-| Date | [TBD] |
-| Time (start – end) | [TBD] (choose a busy hour, e.g., 12:00–13:00 or 15:00–16:00) |
-| Building / floor / corridor | [TBD] |
-| Rooms observed | 4–6 rooms or labs that can be seen from one corridor |
-| Source of booking information | [TBD: schedule on the door / list from staff / online calendar] |
+| Date | Wednesday 2 Dec 2026 |
+| Time (start – end) | 14:00 – 15:00 |
+| Building / floor / corridor | ANK building, 2nd floor; observed from a table opposite the group rooms |
+| Rooms observed | 4 rooms that could be seen from the table |
+| Source of booking information | The university's room reservation web page, which shows which rooms are booked at which hours |
 
 ## 2. Rules for the observer
 
@@ -23,16 +23,18 @@ Aim: to check, on site, whether rooms and labs that are reserved or scheduled ar
 - Photos are allowed only of door schedules, notices or booking lists, and only if no personal data is visible.
 - Take one snapshot of every room every 15 minutes (5 snapshots: 0, 15, 30, 45, 60 min).
 
+The observer followed these rules: nobody was approached, no names or faces were recorded and no photographs were taken.
+
 ## 3. Room list
 
 | Room ID | Type (ROOM / LAB) | Capacity | Booked or scheduled for this hour? (Y / N / Unknown) | Source of booking info |
 |---|---|---|---|---|
-| R-1 | | | | |
-| R-2 | | | | |
-| R-3 | | | | |
-| R-4 | | | | |
-| R-5 | | | | |
-| R-6 | | | | |
+| R-1 | ROOM (group room: tables and armchairs only) | 6–8 | N | University room reservation web page |
+| R-2 | ROOM (same) | 6–8 | N | University room reservation web page |
+| R-3 | ROOM (same) | 6–8 | N | University room reservation web page |
+| R-4 | ROOM (same) | 6–8 | N | University room reservation web page |
+
+The observer gave one capacity ("6–8 people") for all four rooms. There was no laboratory among the rooms.
 
 ## 4. Snapshot table
 
@@ -40,38 +42,41 @@ Code: **E** = empty, **O-n** = occupied by n people.
 
 | Room ID | 0 min | 15 min | 30 min | 45 min | 60 min | Notes |
 |---|---|---|---|---|---|---|
-| R-1 | | | | | | |
-| R-2 | | | | | | |
-| R-3 | | | | | | |
-| R-4 | | | | | | |
-| R-5 | | | | | | |
-| R-6 | | | | | | |
+| R-1 | E | E | E | E | E | Nobody entered during the hour. |
+| R-2 | E | E | E | E | E | Nobody entered during the hour. |
+| R-3 | E | E | E | E | E | Nobody entered during the hour. |
+| R-4 | E | E | E | E | E | Nobody entered during the hour. |
+
+The observer reported that nobody came to any of the rooms at any time during the hour; the five snapshots are therefore all empty.
 
 ## 5. Event log
 
-Record each event with the time.
+No event of any type (A to F) was observed during the hour.
 
 | Time | Event type | Description |
 |---|---|---|
-| | A – student checks doors / looks for a free room | |
-| | B – student asks staff about a room or equipment | |
-| | C – reserved group arrives late (after start) | |
-| | D – reserved room stays empty for 15+ minutes after start | |
-| | E – people use a room without a visible booking | |
-| | F – other | |
+| – | A – student checks doors / looks for a free room | None observed |
+| – | B – student asks staff about a room or equipment | None observed |
+| – | C – reserved group arrives late (after start) | None observed (no room was booked) |
+| – | D – reserved room stays empty for 15+ minutes after start | None observed (no room was booked) |
+| – | E – people use a room without a visible booking | None observed |
+| – | F – other | None observed |
 
-## 6. Summary (fill in after the session)
+## 6. Summary
 
 | Metric | Value |
 |---|---|
-| Rooms observed | [TBD] |
-| Booked/scheduled rooms | [TBD] |
-| Booked rooms empty at the 15-minute snapshot (no-show indicator, R8) | [TBD] |
-| Booked rooms empty at all 5 snapshots | [TBD] |
-| Unbooked rooms that were used | [TBD] |
-| Number of type A events (people searching for a room) | [TBD] |
-| Average occupancy vs. capacity in occupied rooms | [TBD] |
+| Rooms observed | 4 |
+| Booked/scheduled rooms | 0 |
+| Booked rooms empty at the 15-minute snapshot (no-show indicator, R8) | Not measurable: no room was booked |
+| Booked rooms empty at all 5 snapshots | Not measurable: no room was booked |
+| Unbooked rooms that were used | 0 |
+| Number of type A events (people searching for a room) | 0 |
+| Average occupancy vs. capacity in occupied rooms | Not measurable: no room was occupied |
 
-**Observer's notes (3–5 bullet points):** [TBD]
+**Observer's notes:**
+- All four group rooms were empty at all five snapshots, and the reservation web page showed no booking for any of them between 14:00 and 15:00.
+- Nobody searched for a room, asked staff or used a room during the hour.
+- The hour therefore shows neither a no-show nor a shortage of free rooms. It gives no evidence for or against the no-show problem (R8) and no evidence that students cannot find a free room at this time.
 
-**Limitations:** one hour, one building and a small number of rooms; results show an example, not a campus-wide rate.
+**Limitations:** one hour on one weekday afternoon, one floor of one building and four rooms; the result shows an example, not a campus-wide rate. The observer sat at a table opposite the rooms, not in the corridor. The booking information comes from the web page, not from door schedules. The observation cannot test the no-show rule because no room was booked; the evidence for no-shows in this report comes from the survey (Q6, Q7) and the interviews.
