@@ -159,4 +159,25 @@ Bu anket, SWE307 Yazılım Sistemleri Analizi ve Tasarımı dersi kapsamında y�
 - Settings → Responses: "Collect email addresses" = **Off**; "Limit to 1 response" = **Off** (it would force sign-in).
 - No question asks for name, student ID, e-mail or phone number (data minimisation).
 - Raw responses (CSV export) are stored only in the team's private shared folder, not in this public repository. The report includes only aggregated results and charts.
-- Survey closing date and the final number of responses: [TBD]
+- Survey closed on 28 Nov 2026 with 35 responses (first response 26 Nov, last 28 Nov). The raw CSV export is kept in the team's private folder.
+
+---
+
+## Part 5 – Results summary
+
+N = 35 responses (26–28 Nov 2026). All 35 answered "Yes" to the consent question and completed the form. Percentages are of the 35 respondents unless stated otherwise. Charts: `docs/diagrams/5.4_survey-Q1_Zeynep.png` to `5.4_survey-Q11_Zeynep.png`, drawn with `docs/diagrams/5.4_survey-charts_Zeynep.py`.
+
+| Q | Result |
+|---|---|
+| Q1 Year of study | Preparatory 1 (3%) · 1st 3 (9%) · 2nd 5 (14%) · **3rd 22 (63%)** · 4th 3 (9%) · Graduate 1 (3%) |
+| Q2 Times a free place was needed last month | Never 19 (54%) · 1–2 times 9 (26%) · 3–5 times 5 (14%) · 6–10 times 2 (6%) · More than 10: 0 |
+| Q3 How respondents book today (multiple answers) | Ask staff in person 16 (46%) · Never reserved 11 (31%) · University online system 5 (14%) · E-mail to department staff 3 (9%) · Paper form or door list 3 (9%) · Messaging groups 2 (6%) · Use a free room without reserving 1 (3%) · Other: 0 |
+| Q4 Difficulty of finding a free place (1 = very easy, 5 = very difficult) | 1: 5 · 2: 7 · 3: 14 · 4: 5 · 5: 4 · **mean 2.89** · 4–5: 9 (26%) |
+| Q5 Time spent finding a free place | < 5 min 7 (20%) · 5–15 min 14 (40%) · 15–30 min 9 (26%) · > 30 min 3 (9%) · Usually cannot find one 2 (6%) |
+| Q6 Seeing a reserved room or lab unused | Never 8 (23%) · Rarely 8 (23%) · Sometimes 11 (31%) · Often 8 (23%) · Almost always 0 |
+| Q7 Not showing up for a reservation; main reason | Never happened 22 (63%) · Group meeting was cancelled 6 (17%) · Plans changed, forgot to cancel 3 (9%) · Was late, place given away 2 (6%) · No easy way to cancel 2 (6%) · Booked several places to be safe 0 · Other: 0 |
+| Q8 Difficulty of borrowing equipment (optional; n = 21) | 1: 2 · 2: 0 · 3: 15 · 4: 2 · 5: 2 · **mean 3.10** · not answered: 14 |
+| Q9 Importance of features (1–5; mean, and number choosing 4–5) | One-click cancellation 3.80 (21) · Automatic release of no-shows 3.77 (21) · Online booking and instant confirmation 3.74 (19) · Availability calendar 3.74 (19) · QR check-in 3.71 (18) · Online equipment approval 3.69 (19) · Reminders and notifications 3.66 (17) · Search and filter 3.29 (14) |
+| Q10 "A short ban for frequent no-shows is fair" (1 = strongly disagree, 5 = strongly agree) | 1: 1 · 2: 1 · 3: 7 · 4: 8 · 5: 18 · **mean 4.17** · 4–5: 26 (74%) |
+| Q11 Likelihood of using such an application (1–5) | 1: 1 · 2: 1 · 3: 13 · 4: 7 · 5: 13 · **mean 3.86** · 4–5: 20 (57%) |
+| Q12 Open answer | 1 answer: the respondent had no problem with the booking process before. No themes could be coded. |
