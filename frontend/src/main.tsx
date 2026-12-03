@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './index.css'
+import './theme.css'
 
 /**
  * Mock API (MSW) for working before the backend exists. Runs only in `npm run dev` and only when

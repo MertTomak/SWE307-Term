@@ -20,6 +20,16 @@ export function formatTime(iso: string): string {
   return timeFormat.format(new Date(iso))
 }
 
+/** "Just now", "5 min ago", "3 h ago", "Yesterday", then the date: for notifications (design 5.7_ui-11). */
+export function formatAgo(iso: string, now: number): string {
+  const minutes = Math.floor((now - new Date(iso).getTime()) / 60000)
+  if (minutes < 1) return 'Just now'
+  if (minutes < 60) return `${minutes} min ago`
+  if (minutes < 24 * 60) return `${Math.floor(minutes / 60)} h ago`
+  if (campusToday(new Date(now - 24 * 60 * 60 * 1000)) === campusToday(new Date(iso))) return 'Yesterday'
+  return formatDateTime(iso)
+}
+
 // ── Campus days and clock times ("YYYY-MM-DD", "HH:MM") ─────────────────────
 // Forms work with a campus day and a clock time; the API wants an ISO time with an offset (5.8.4.1).
 
@@ -76,4 +86,21 @@ const dayLabelFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekd
 /** "Sun 29 Nov" for "2026-11-29". */
 export function formatDay(day: string): string {
   return dayLabelFormat.format(new Date(`${day}T00:00:00Z`))
+}
+
+const weekdayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short' })
+
+/** "2026-11-24" → { weekday: "Tue", date: "24" }, for the day buttons of the availability page. */
+export function dayParts(day: string): { weekday: string; date: string } {
+  return { weekday: weekdayFormat.format(new Date(`${day}T00:00:00Z`)), date: String(Number(day.slice(8, 10))) }
+}
+
+const shortDayFormat = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, day: 'numeric', month: 'short' })
+
+/** "Today · 09:00 – 11:00", "Tomorrow · …" or "26 Nov · …", as on the reservation cards of the design. */
+export function formatSlot(startIso: string, endIso: string, now: number): string {
+  const today = campusToday(new Date(now))
+  const day = campusToday(new Date(startIso))
+  const label = day === today ? 'Today' : day === addDays(today, 1) ? 'Tomorrow' : shortDayFormat.format(new Date(startIso))
+  return `${label} · ${formatTime(startIso)} – ${formatTime(endIso)}`
 }

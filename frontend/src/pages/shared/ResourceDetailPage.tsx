@@ -6,10 +6,11 @@ import { CAMPUS_USER_ROLES } from '../../auth/roles'
 import { useAuth } from '../../auth/useAuth'
 import { ResourceSummary } from '../../components/ResourceSummary'
 import { messageOf } from '../../lib/labels'
-import { addDays, addMinutesToClock, campusDateTime, campusToday, formatDay, formatTime } from '../../lib/time'
+import { addDays, addMinutesToClock, campusDateTime, campusToday, dayParts, formatDay, formatTime } from '../../lib/time'
 
 // UC-02 Resource and availability · E05 api.resources.get · E06 api.resources.availability · FR-09, FR-10
 // Design: the availability part of 5.7_ui-02-search_Arzum.png (day buttons, then hour buttons).
+// The back arrow is in the header (Layout); it returns to the search with its filters.
 // The page shows which hours are taken; the server still checks every rule when the user reserves (E07).
 
 /** Hours shown in the grid: 08:00 to 19:00 starts, the opening hours assumed in API-A8 (08:00-20:00). */
@@ -95,17 +96,12 @@ export default function ResourceDetailPage() {
 
   return (
     <section className="page">
-      {/* navigate(-1) = the browser's Back, so the search keeps its filters. */}
-      <button type="button" className="link-button" onClick={() => navigate(-1)}>
-        ← Back
-      </button>
       <div className="card">
-        <ResourceSummary resource={resource} heading="h1" />
-        {resource.description && <p>{resource.description}</p>}
+        <ResourceSummary resource={resource}>{resource.description && <p className="resource-facts">{resource.description}</p>}</ResourceSummary>
       </div>
 
-      <h2>Availability</h2>
-      <p className="field-hint">{bookable ? 'Pick a day, then tap a free hour to reserve it.' : 'Pick a day to see the booked hours.'}</p>
+      <h2 className="section-title">Availability · {resource.name}</h2>
+      <p className="field-hint">{bookable ? 'Pick a day, then tap a free time slot.' : 'Pick a day to see the booked hours.'}</p>
 
       <div className="day-picker" role="group" aria-label="Day">
         {days.map((d) => (
@@ -114,9 +110,11 @@ export default function ResourceDetailPage() {
             type="button"
             className={d === day ? 'day-button selected' : 'day-button'}
             aria-pressed={d === day}
+            aria-label={formatDay(d)}
             onClick={() => setParams({ date: d }, { replace: true })}
           >
-            {d === today ? 'Today' : formatDay(d)}
+            <small>{d === today ? 'Today' : dayParts(d).weekday}</small>
+            <strong>{dayParts(d).date}</strong>
           </button>
         ))}
       </div>
@@ -143,13 +141,22 @@ export default function ResourceDetailPage() {
             })}
           </div>
           <p className="slot-legend">
-            <span className="slot-key slot-free" /> Free <span className="slot-key slot-booked" /> Booked{' '}
-            <span className="slot-key slot-past" /> Past
+            <span>
+              <span className="slot-key slot-free" /> Free
+            </span>
+            <span>
+              <span className="slot-key slot-booked" /> Booked or past
+            </span>
+            {bookable && (
+              <span>
+                <span className="slot-key slot-teal" /> Tap to reserve
+              </span>
+            )}
           </p>
 
           {availability.bookedSlots.length > 0 && (
             <>
-              <h3>Booked on {formatDay(day)}</h3>
+              <h3 className="section-title">Booked on {formatDay(day)}</h3>
               <ul className="booked-list">
                 {availability.bookedSlots.map((slot) => (
                   <li key={slot.startTime}>

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../../api/endpoints'
 import type { ReservationDto, ResourceDto } from '../../api/types'
+import { Icon } from '../../components/Icon'
 import { ResourceSummary } from '../../components/ResourceSummary'
 import { StatusBadge } from '../../components/StatusBadge'
 import { messageOf } from '../../lib/labels'
@@ -57,7 +58,6 @@ export default function NewReservationPage() {
   if (!resourceId) {
     return (
       <section className="page">
-        <h1>New reservation</h1>
         <p>
           First choose a resource. <Link to="/resources">Find resources</Link>
         </p>
@@ -80,7 +80,6 @@ export default function NewReservationPage() {
     const waiting = created.status === 'PENDING_APPROVAL'
     return (
       <section className="page">
-        <h1>New reservation</h1>
         <div className="checkin-success" role="status">
           <p className="checkin-success-title">{waiting ? 'Request sent' : 'Reservation confirmed'}</p>
           <p>
@@ -146,7 +145,6 @@ export default function NewReservationPage() {
 
   return (
     <section className="page">
-      <h1>New reservation</h1>
       <div className="card">
         <ResourceSummary resource={resource} />
       </div>
@@ -154,36 +152,45 @@ export default function NewReservationPage() {
       <form onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="res-date">Date</label>
-          <input id="res-date" type="date" min={today} value={day} onChange={(e) => setDay(e.target.value)} disabled={sending} />
+          <div className="input-with-icon">
+            <Icon name="calendar" size={18} />
+            <input id="res-date" type="date" min={today} value={day} onChange={(e) => setDay(e.target.value)} disabled={sending} />
+          </div>
         </div>
         <div className="time-row">
           <div className="field">
             <label htmlFor="res-start">Start time</label>
-            <input
-              id="res-start"
-              type="time"
-              step={900}
-              value={start}
-              onChange={(e) => {
-                setStart(e.target.value)
-                // Keep the length when the start moves: a 1-hour booking stays 1 hour.
-                if (e.target.value && duration > 0) setEnd(addMinutesToClock(e.target.value, duration))
-              }}
-              disabled={sending}
-            />
+            <div className="input-with-icon">
+              <Icon name="clock" size={18} />
+              <input
+                id="res-start"
+                type="time"
+                step={900}
+                value={start}
+                onChange={(e) => {
+                  setStart(e.target.value)
+                  // Keep the length when the start moves: a 1-hour booking stays 1 hour.
+                  if (e.target.value && duration > 0) setEnd(addMinutesToClock(e.target.value, duration))
+                }}
+                disabled={sending}
+              />
+            </div>
           </div>
           <div className="field">
             <label htmlFor="res-end">End time</label>
-            <input
-              id="res-end"
-              type="time"
-              step={900}
-              value={end}
-              onChange={(e) => setEnd(e.target.value)}
-              aria-invalid={timeProblem && start && end ? true : undefined}
-              aria-describedby="res-time-message"
-              disabled={sending}
-            />
+            <div className="input-with-icon">
+              <Icon name="clock" size={18} />
+              <input
+                id="res-end"
+                type="time"
+                step={900}
+                value={end}
+                onChange={(e) => setEnd(e.target.value)}
+                aria-invalid={timeProblem && start && end ? true : undefined}
+                aria-describedby="res-time-message"
+                disabled={sending}
+              />
+            </div>
           </div>
         </div>
         <p id="res-time-message" className={timeProblem && start && end ? 'field-error' : 'field-hint'}>
@@ -204,11 +211,14 @@ export default function NewReservationPage() {
         </div>
 
         <div className="info-box">
-          <p className="info-box-title">How booking works</p>
-          <p>
-            Rooms and labs are confirmed at once (CONFIRMED). Equipment needs the Resource Admin’s approval and stays
-            PENDING_APPROVAL until it is decided.
-          </p>
+          <Icon name="info" />
+          <div>
+            <p className="info-box-title">How booking works</p>
+            <p>
+              Rooms and labs are confirmed instantly (CONFIRMED). Equipment needs admin approval and stays PENDING_APPROVAL
+              until it is approved.
+            </p>
+          </div>
         </div>
 
         {error && (
@@ -218,7 +228,7 @@ export default function NewReservationPage() {
           </p>
         )}
 
-        <button type="submit" className="button-primary button-block" disabled={sending || !resource.isActive}>
+        <button type="submit" className="button-primary button-block reserve-button" disabled={sending || !resource.isActive}>
           {sending ? 'Reserving…' : 'Reserve'}
         </button>
       </form>

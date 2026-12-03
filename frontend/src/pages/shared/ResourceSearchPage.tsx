@@ -4,6 +4,7 @@ import { api } from '../../api/endpoints'
 import type { Page, ResourceDto, ResourceType } from '../../api/types'
 import { CAMPUS_USER_ROLES } from '../../auth/roles'
 import { useAuth } from '../../auth/useAuth'
+import { Icon } from '../../components/Icon'
 import { ResourceSummary } from '../../components/ResourceSummary'
 import { messageOf, RESOURCE_TYPE_LABELS } from '../../lib/labels'
 
@@ -11,10 +12,12 @@ import { messageOf, RESOURCE_TYPE_LABELS } from '../../lib/labels'
 // The filters live in the address (?q=lab&type=LAB&minCapacity=10&page=2), so "Back" from a resource
 // returns to the same results, and a search can be shared as a link.
 // Not in the API, so not on this page: the location and date filters and the "available today" line of the design.
-// Availability is on the resource page (E06).
+// The free hours are on the resource's availability page (E06), opened with "See free hours".
 
 const PAGE_SIZE = 10
 const TYPES = Object.keys(RESOURCE_TYPE_LABELS) as ResourceType[]
+/** Choices of the "Capacity" filter: at least this many people. */
+const CAPACITIES = [2, 4, 6, 10, 20, 30, 50]
 
 export default function ResourceSearchPage() {
   const { user } = useAuth()
@@ -27,9 +30,8 @@ export default function ResourceSearchPage() {
   const minCapacity = params.get('minCapacity') ?? ''
   const page = Math.max(1, Number(params.get('page')) || 1)
 
-  // What the user is typing: copied into the address only on "Search".
+  // What the user is typing: copied into the address on Enter.
   const [qInput, setQInput] = useState(q)
-  const [capacityInput, setCapacityInput] = useState(minCapacity)
 
   // The last answer, with the search it belongs to. While the address shows a newer search,
   // the old answer does not match `key`, so the page shows "Loading…".
@@ -56,57 +58,70 @@ export default function ResourceSearchPage() {
   /** Writes the new filters into the address; the effect above then loads. Page 1 for a new search. */
   function update(changes: Record<string, string>) {
     const next = new URLSearchParams(params)
-    for (const [key, value] of Object.entries(changes)) {
-      if (value) next.set(key, value)
-      else next.delete(key)
+    for (const [name, value] of Object.entries(changes)) {
+      if (value) next.set(name, value)
+      else next.delete(name)
     }
     setParams(next)
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    update({ q: qInput.trim(), minCapacity: capacityInput.replace(/\D/g, ''), page: '' })
+    update({ q: qInput.trim(), page: '' })
   }
 
   const pages = result ? Math.max(1, Math.ceil(result.total / result.pageSize)) : 1
 
   return (
     <section className="page">
-      <h1>Find resources</h1>
-
       <form className="search-form" onSubmit={handleSubmit} role="search">
-        <div className="field search-text">
-          <label htmlFor="search-q">Name or location</label>
-          <input id="search-q" type="search" value={qInput} onChange={(e) => setQInput(e.target.value)} placeholder="e.g. A-101, Block B, projector" />
-        </div>
-        <div className="search-filters">
-          <div className="field">
-            <label htmlFor="search-type">Type</label>
-            <select id="search-type" value={type} onChange={(e) => update({ type: e.target.value, page: '' })}>
-              <option value="">All types</option>
-              {TYPES.map((value) => (
-                <option key={value} value={value}>
-                  {RESOURCE_TYPE_LABELS[value]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="search-capacity">At least … people</label>
+        <div className="field">
+          <label htmlFor="search-q" className="visually-hidden">
+            Name or location
+          </label>
+          <div className="input-with-icon">
+            <Icon name="search" size={20} />
             <input
-              id="search-capacity"
-              type="number"
-              inputMode="numeric"
-              min={1}
-              value={capacityInput}
-              onChange={(e) => setCapacityInput(e.target.value)}
+              id="search-q"
+              type="search"
+              enterKeyHint="search"
+              value={qInput}
+              onChange={(e) => setQInput(e.target.value)}
+              placeholder="Search rooms, labs, equipment"
             />
           </div>
         </div>
-        <button type="submit" className="button-primary">
-          Search
-        </button>
       </form>
+
+      <div className="chip-row">
+        <label htmlFor="search-type" className="visually-hidden">
+          Type
+        </label>
+        <select id="search-type" className={type ? 'chip-select chip-on' : 'chip-select'} value={type} onChange={(e) => update({ type: e.target.value, page: '' })}>
+          <option value="">Type</option>
+          {TYPES.map((value) => (
+            <option key={value} value={value}>
+              {RESOURCE_TYPE_LABELS[value]}
+            </option>
+          ))}
+        </select>
+        <label htmlFor="search-capacity" className="visually-hidden">
+          Capacity
+        </label>
+        <select
+          id="search-capacity"
+          className={minCapacity ? 'chip-select chip-on' : 'chip-select'}
+          value={minCapacity}
+          onChange={(e) => update({ minCapacity: e.target.value, page: '' })}
+        >
+          <option value="">Capacity</option>
+          {CAPACITIES.map((value) => (
+            <option key={value} value={String(value)}>
+              {value}+ people
+            </option>
+          ))}
+        </select>
+      </div>
 
       {error && (
         <p className="form-error" role="alert">
@@ -124,17 +139,18 @@ export default function ResourceSearchPage() {
           <ul className="resource-list">
             {result.data.map((resource) => (
               <li key={resource.id} className="card">
-                <ResourceSummary resource={resource} />
-                <div className="card-actions">
-                  <Link className="button-link" to={`/resources/${resource.id}`}>
-                    Availability
-                  </Link>
-                  {canReserve && resource.isActive && (
-                    <Link className="button-link button-link-primary" to={`/reservations/new?resourceId=${resource.id}`}>
-                      Reserve
+                <ResourceSummary resource={resource} title={<Link to={`/resources/${resource.id}`}>{resource.name}</Link>}>
+                  <div className="resource-line">
+                    <Link className="free-link" to={`/resources/${resource.id}`}>
+                      See free hours
                     </Link>
-                  )}
-                </div>
+                    {canReserve && resource.isActive && (
+                      <Link className="button-link button-link-primary button-small" to={`/reservations/new?resourceId=${resource.id}`}>
+                        Reserve
+                      </Link>
+                    )}
+                  </div>
+                </ResourceSummary>
               </li>
             ))}
           </ul>

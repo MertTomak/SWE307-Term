@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { api } from '../../api/endpoints'
 import { ApiError } from '../../api/client'
 import type { CheckInMethod, CheckInResponse } from '../../api/types'
+import { Icon } from '../../components/Icon'
 import { QrScanner } from '../../components/QrScanner'
 import { formatTime } from '../../lib/time'
 
@@ -52,7 +53,6 @@ export default function CheckInPage() {
   if (done) {
     return (
       <section className="checkin-page">
-        <h1>Check in</h1>
         <div className="checkin-success" role="status">
           <p className="checkin-success-title">You are checked in</p>
           <p>
@@ -69,7 +69,6 @@ export default function CheckInPage() {
 
   return (
     <section className="checkin-page">
-      <h1>Check in</h1>
 
       <QrScanner active={cameraOn && !sending} onScan={(text) => void checkIn('QR_SCAN', text)} />
       {!cameraOn && !sending && (
@@ -83,16 +82,24 @@ export default function CheckInPage() {
       <form onSubmit={handleCodeSubmit} noValidate>
         <div className="field">
           <label htmlFor="door-code">Enter the 6-digit code</label>
-          <input
-            id="door-code"
-            className="code-input"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            value={code}
-            // Keep digits only, so "48 29 13" or a pasted code with spaces still works.
-            onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
-            disabled={sending}
-          />
+          {/* Six boxes as in the design. The real input lies invisibly on top of them, so typing, pasting
+              and deleting work as in any text field; the boxes only show the digits typed so far. */}
+          <div className="code-boxes">
+            {Array.from({ length: 6 }, (_, i) => (
+              <span key={i} className={i === Math.min(code.length, 5) && !sending ? 'code-box current' : 'code-box'} aria-hidden="true">
+                {code[i] ?? ''}
+              </span>
+            ))}
+            <input
+              id="door-code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              value={code}
+              // Keep digits only, so "48 29 13" or a pasted code with spaces still works.
+              onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+              disabled={sending}
+            />
+          </div>
         </div>
 
         {error && (
@@ -107,11 +114,14 @@ export default function CheckInPage() {
       </form>
 
       <div className="info-box">
-        <p className="info-box-title">Check-in window</p>
-        <p>
+        <Icon name="clock" />
+        <div>
+          <p className="info-box-title">Check-in window</p>
+          <p>
           Check-in opens 10 minutes before the start and closes 15 minutes after it. Without a check-in the reservation becomes
           NO_SHOW and the resource is released.
-        </p>
+          </p>
+        </div>
       </div>
     </section>
   )

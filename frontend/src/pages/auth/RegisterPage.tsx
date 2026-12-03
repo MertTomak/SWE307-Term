@@ -4,10 +4,12 @@ import { ApiError } from '../../api/client'
 import type { CampusUserRole } from '../../api/types'
 import { homePathFor } from '../../auth/roles'
 import { useAuth } from '../../auth/useAuth'
+import { Icon } from '../../components/Icon'
 import { PrivacyNotice } from '../../components/PrivacyNotice'
 import { TextField } from '../../components/TextField'
 
 // UC-01 Register · E01 api.auth.register (through useAuth().register) · FR-01, FR-02, FR-03, NFR-06
+// Design: 5.7_ui-10-register_Arzum.png
 
 type Field = 'fullName' | 'email' | 'password' | 'role' | 'privacyNoticeAccepted'
 type FieldErrors = Partial<Record<Field, string>>
@@ -16,7 +18,7 @@ const FIELDS: Field[] = ['fullName', 'email', 'password', 'role', 'privacyNotice
 
 const ROLE_OPTIONS: { value: CampusUserRole; label: string }[] = [
   { value: 'STUDENT', label: 'Student' },
-  { value: 'ACADEMIC_STAFF', label: 'Academic staff' },
+  { value: 'ACADEMIC_STAFF', label: 'Academic Staff' },
 ]
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -121,23 +123,32 @@ export default function RegisterPage() {
   return (
     <main className="auth-page">
       <div className="auth-card">
-        <p className="auth-brand">CampusSlot</p>
-        <h1>Create an account</h1>
+        <div className="auth-head">
+          <Link to="/login" aria-label="Back to log in">
+            <Icon name="back" size={26} />
+          </Link>
+          <h1>Create account</h1>
+        </div>
+        <p className="auth-lead">Join CampusSlot to reserve campus resources.</p>
 
         <form onSubmit={handleSubmit} noValidate>
           <TextField
             label="Full name"
             autoComplete="name"
+            icon="user"
+            placeholder="Your full name"
             value={values.fullName}
             onChange={(v) => update('fullName', v)}
             error={fieldErrors.fullName}
             disabled={submitting}
           />
           <TextField
-            label="E-mail"
+            label="University email"
             type="email"
             autoComplete="email"
             inputMode="email"
+            icon="mail"
+            placeholder="name@university.edu"
             value={values.email}
             onChange={(v) => update('email', v)}
             error={fieldErrors.email}
@@ -147,18 +158,20 @@ export default function RegisterPage() {
             label="Password"
             type="password"
             autoComplete="new-password"
+            icon="lock"
+            placeholder="At least 8 characters"
             value={values.password}
             onChange={(v) => update('password', v)}
             error={fieldErrors.password}
-            hint="At least 8 characters."
             disabled={submitting}
           />
 
           <fieldset className="field" aria-describedby={fieldErrors.role ? 'role-error' : undefined}>
             <legend>I am a</legend>
-            <div className="choice-row">
+            {/* Radio buttons drawn as a two-part switch (design); keyboard and screen readers still see radios. */}
+            <div className="segmented">
               {ROLE_OPTIONS.map((option) => (
-                <label key={option.value} className="choice">
+                <label key={option.value}>
                   <input
                     type="radio"
                     name="role"
@@ -190,7 +203,7 @@ export default function RegisterPage() {
                 aria-describedby={fieldErrors.privacyNoticeAccepted ? 'privacy-error' : undefined}
                 disabled={submitting}
               />
-              I have read the privacy notice.
+              I have read the privacy notice and accept how my reservation data is used.
             </label>
             {fieldErrors.privacyNoticeAccepted && (
               <p id="privacy-error" className="field-error">
@@ -211,7 +224,7 @@ export default function RegisterPage() {
         </form>
 
         <p className="auth-switch">
-          Already have an account? <Link to="/login">Log in</Link>
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </div>
     </main>
