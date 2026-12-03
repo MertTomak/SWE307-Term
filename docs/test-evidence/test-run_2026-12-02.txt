@@ -1,0 +1,80 @@
+CampusSlot backend: automated test run for 5.12
+Date: 2026-12-02 10:47 (Europe/Istanbul)
+Code: main at f8561c9 plus the cross-spawn lock fix of this branch (D-02)
+Command: npm run test:full (Vitest 4.1.12, Node.js 24.12.0, Windows)
+Test database: PGlite (npm run db:local -- --memory --database campusslot_test --port 5434)
+
+tests/00-prerequisites.test.ts
+  [PASSED] reports the test database and the backend files found
+
+tests/admin.test.ts
+  [PASSED] TC-41 (API part) approve: listed as pending, then CONFIRMED with the decider recorded and the user notified
+  [PASSED] TC-42 reject: an empty reason is refused; with a reason it is REJECTED and the reason is stored
+  [PASSED] TC-43 decisions on a reservation that changed: after the start 422, on a CONFIRMED one 409
+  [PASSED] TC-44 create a resource: unique 6-digit code generated, codes hidden from students, ROOM needs a capacity
+
+tests/auth.test.ts
+  [PASSED] TC-01 (API part) register a student: 201, token, role STUDENT, user is logged in
+  [PASSED] TC-02 register with an e-mail that is already used: 409 EMAIL_TAKEN, no second user
+  [PASSED] TC-03 register without accepting the privacy notice: 400 VALIDATION_ERROR, no user
+  [PASSED] TC-04 password boundary: 7 characters -> NaN
+  [PASSED] TC-04 password boundary: 8 characters -> NaN
+  [PASSED] TC-04 password boundary: 72 bytes -> NaN
+  [PASSED] TC-04 password boundary: 73 bytes -> NaN
+  [PASSED] TC-04 password boundary: 37 characters but 73 bytes (UTF-8) -> NaN
+  [PASSED] ST-06 register with role RESOURCE_ADMIN: 400 VALIDATION_ERROR
+  [PASSED] ST-10 only a bcrypt hash of the password is stored
+  [PASSED] TC-06 / ST-09 wrong password and unknown e-mail: both 401 INVALID_CREDENTIALS with the same message
+  [PASSED] ST-07 six wrong logins for one e-mail within 15 minutes: the 6th answer is 429 RATE_LIMITED
+  [PASSED] TC-07 / ST-03 role checks on the server: 403 FORBIDDEN
+  [PASSED] TC-09 / ST-01 / ST-02 missing, tampered and expired token: 401
+
+tests/cancel-and-ownership.test.ts
+  [PASSED] TC-25 R6 boundary: cancel 1 s before the start works; cancel exactly at the start is refused
+  [PASSED] TC-26 cancel a COMPLETED or REJECTED reservation: 409 INVALID_STATE_TRANSITION
+  [PASSED] TC-30 / ST-04 another user's reservation: 404 RESERVATION_NOT_FOUND (not 403), nothing changes
+
+tests/check-in.test.ts
+  [PASSED] TC-33 DT2-3 09:49:59 is too early; the answer says when the window opens
+  [PASSED] TC-33 DT2-1 09:50:00 (window opens) is accepted with the QR token: CHECKED_IN, method QR_SCAN
+  [PASSED] TC-33 DT2-1 10:15:00 (window closes) is still accepted with the 6-digit code
+  [PASSED] TC-33 DT2-2 10:15:01 is too late
+  [PASSED] TC-34 refused check-ins: unknown code, no reservation here, still pending, already checked in
+  [PASSED] ST-08 eleven wrong codes by one user within 5 minutes: the 11th answer is 429 RATE_LIMITED
+
+tests/database-constraints.test.ts
+  [PASSED] FR-03 an e-mail can be registered only once
+  [PASSED] FR-31 / NFR-09 door codes (QR token and 6-digit code) are unique
+  [PASSED] FR-36 / NFR-09 a reservation has at most one check-in (TC-34 step 4 at database level)
+
+tests/reservations.test.ts
+  [PASSED] DT1-6 / TC-14 (API part) valid ROOM request: 201 CONFIRMED and a notification
+  [PASSED] DT1-6 valid LAB request: 201 CONFIRMED
+  [PASSED] DT1-5 / TC-15 (API part) valid EQUIPMENT request: 201 PENDING_APPROVAL and a notification
+  [PASSED] DT1-1 / TC-16 R1 boundary: exactly 3 h is accepted, 3 h 01 min is rejected
+  [PASSED] DT1-2 / TC-17 R4: running penalty rejects; one minute after it ends the request is accepted
+  [PASSED] DT1-3 / TC-18 R2 student limit 2: the 3rd active reservation is rejected
+  [PASSED] DT1-3 / TC-18 R2 academic staff limit 5: the 6th active reservation is rejected
+  [PASSED] TC-19 D1: only future PENDING_APPROVAL and CONFIRMED reservations count as active
+  [PASSED] DT1-4 / TC-20 R3: overlap rejected, back-to-back accepted, PENDING blocks, CANCELLED does not
+  [PASSED] TC-21 / NFR-08 two users book the same slot at the same moment: exactly one succeeds
+  [PASSED] TC-22 rule order R1 -> R4 -> R2 -> R3: the first failing rule is reported
+  [PASSED] TC-23 invalid times: start in the past, end not after start, time without offset
+
+tests/resources.test.ts
+  [PASSED] TC-11 filter by type and minimum capacity: a capacity equal to the minimum is included
+  [PASSED] TC-13 a deactivated resource is not listed, not found and not bookable
+  [PASSED] ST-05 a student never receives the door codes
+  [PASSED] ST-11 an SQL injection string in the search is treated as text
+
+tests/scheduler.test.ts
+  [PASSED] TC-35 DT2-4 / DT2-5 no check-in: still CONFIRMED at start + 15:00, NO_SHOW at start + 15:01
+  [PASSED] TC-35 (API part) after a NO_SHOW the calendar shows the slot as free and it can be booked
+  [PASSED] TC-36 DT2-7 third no-show within 30 days: NO_SHOW and a 7-day penalty
+  [PASSED] TC-37 DT2-5 a no-show 31 days ago is outside the window: no penalty
+  [PASSED] TC-37 DT2-6 a user who is already banned does not get a second penalty
+  [PASSED] TC-38 J2 a CHECKED_IN reservation becomes COMPLETED at its end time, not before
+  [PASSED] TC-39 J3 an undecided equipment reservation is rejected at its start time
+  [PASSED] TC-40 / NFR-14 catch-up after a stop, and a second run changes nothing
+
+Test files: 9   Tests: 55   Passed: 55   Failed: 0   Skipped: 0
