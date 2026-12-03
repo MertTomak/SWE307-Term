@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { api } from '../../api/endpoints'
+import { ApiError } from '../../api/client'
 import type { ReservationDto, ResourceDto } from '../../api/types'
 import { Icon } from '../../components/Icon'
 import { ResourceSummary } from '../../components/ResourceSummary'
@@ -18,6 +19,25 @@ import { addMinutesToClock, campusClock, campusDateTime, campusToday, formatDate
 /** R1: at most 180 minutes (MAX_DURATION_MINUTES in backend/src/domain/time.ts). Shown early; the server checks it again. */
 const MAX_MINUTES = 180
 const PURPOSE_MAX = 200
+
+/** An error under the form: the sentence, and the error code that decides which link helps (5.8.4.7). */
+interface FormProblem {
+  text: string
+  code?: string
+}
+
+/**
+ * The server's sentence, made complete where the API sends more than the sentence:
+ * R4 sends the penalty end in `details.penaltyEndsAt` (FR-43, test TC-17, defect D-01 in 5.12).
+ */
+function problemOf(err: unknown): FormProblem {
+  if (!(err instanceof ApiError)) return { text: messageOf(err) }
+  const endsAt = err.details?.penaltyEndsAt
+  if (err.code === 'RULE_R4_ACTIVE_PENALTY' && typeof endsAt === 'string') {
+    return { text: `${err.message} You can book again on ${formatDateTime(endsAt)}.`, code: err.code }
+  }
+  return { text: err.message, code: err.code }
+}
 
 /** The next full hour on the campus clock, "15:00" at 14:20. */
 function nextFullHour(): string {
@@ -40,7 +60,7 @@ export default function NewReservationPage() {
   const [purpose, setPurpose] = useState('')
 
   const [sending, setSending] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FormProblem | null>(null)
   const [created, setCreated] = useState<ReservationDto | null>(null)
 
   useEffect(() => {
@@ -120,7 +140,7 @@ export default function NewReservationPage() {
     event.preventDefault()
     if (sending) return
     if (timeProblem) {
-      setError(timeProblem)
+      setError({ text: timeProblem })
       return
     }
     setSending(true)
@@ -137,7 +157,7 @@ export default function NewReservationPage() {
     } catch (err) {
       // RULE_R1_MAX_DURATION, RULE_R4_ACTIVE_PENALTY, RULE_R2_ACTIVE_LIMIT, RULE_R3_OVERLAP, START_IN_PAST, ...
       // all come with a sentence. The form keeps its values, so the user can change the time and try again.
-      setError(messageOf(err))
+      setError(problemOf(err))
     } finally {
       setSending(false)
     }
@@ -223,8 +243,20 @@ export default function NewReservationPage() {
 
         {error && (
           <p className="form-error" role="alert">
-            {error}{' '}
-            <Link to={`/resources/${resource.id}?date=${day}`}>See the booked hours</Link>
+            {error.text}
+            {/* A link only where it helps: the booked hours for an overlap (R3), the own bookings for the limit (R2). */}
+            {error.code === 'RULE_R3_OVERLAP' && (
+              <>
+                {' '}
+                <Link to={`/resources/${resource.id}?date=${day}`}>See the booked hours</Link>
+              </>
+            )}
+            {error.code === 'RULE_R2_ACTIVE_LIMIT' && (
+              <>
+                {' '}
+                <Link to="/my-reservations">See my reservations</Link>
+              </>
+            )}
           </p>
         )}
 
