@@ -37,6 +37,10 @@ MANUAL_EXTRAS = [
     "Google. *Cloud Firestore transactions*. https://firebase.google.com/docs/firestore/manage-data/transactions (accessed 25 Nov 2026).",
     "Microsoft. *Microsoft Power Apps pricing*. https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing (accessed 25 Nov 2026).",
     "Google. *Google AppSheet pricing*. https://about.appsheet.com/pricing/ (accessed 25 Nov 2026).",
+    # Added 4 Dec 2026 (Enes's agent): sources of 5.9 (Apple) and 5.10.2 (KVKK adequacy check).
+    "Apple. *Apple Developer Program: Membership details*. https://developer.apple.com/programs/whats-included/ (accessed 4 Dec 2026).",
+    "Apple. *App Review*. https://developer.apple.com/distribute/app-review/ (accessed 4 Dec 2026).",
+    "Kişisel Verileri Koruma Kurumu. *Yurt dışına aktarım*. https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim (accessed 4 Dec 2026).",
 ]
 
 HEADING = re.compile(r"^#{1,6}\s")
