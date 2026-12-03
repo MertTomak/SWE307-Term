@@ -15,6 +15,7 @@ Aim: to check, on site, whether rooms and labs that are reserved or scheduled ar
 | Building / floor / corridor | ANK building, 2nd floor; observed from a table opposite the group rooms |
 | Rooms observed | 4 rooms that could be seen from the table |
 | Source of booking information | The university's room reservation web page, which shows which rooms are booked at which hours |
+| How this form was filled | No written notes or photographs were made during the session. The observer answered the form's questions from memory on 3 Dec 2026, the day after the session; the form is the record of those answers. |
 
 ## 2. Rules for the observer
 
@@ -79,4 +80,4 @@ No event of any type (A to F) was observed during the hour.
 - Nobody searched for a room, asked staff or used a room during the hour.
 - The hour therefore shows neither a no-show nor a shortage of free rooms. It gives no evidence for or against the no-show problem (R8) and no evidence that students cannot find a free room at this time.
 
-**Limitations:** one hour on one weekday afternoon, one floor of one building and four rooms; the result shows an example, not a campus-wide rate. The observer sat at a table opposite the rooms, not in the corridor. The booking information comes from the web page, not from door schedules. The observation cannot test the no-show rule because no room was booked; the evidence for no-shows in this report comes from the survey (Q6, Q7) and the interviews.
+**Limitations:** no notes were taken during the session, so the entries rely on the observer's memory of the day before and cannot be checked against a contemporary record; one hour on one weekday afternoon, one floor of one building and four rooms; the result shows an example, not a campus-wide rate. The observer sat at a table opposite the rooms, not in the corridor. The booking information comes from the web page, not from door schedules. The observation cannot test the no-show rule because no room was booked; the evidence for no-shows in this report comes from the survey (Q6, Q7) and the interviews.
