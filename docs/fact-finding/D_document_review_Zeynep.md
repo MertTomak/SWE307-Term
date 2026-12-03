@@ -1,7 +1,7 @@
 # Appendix D – Document Review (Instrument)
 
 Fact-finding technique: review of existing documents
-Reviewer: Zeynep [surname TBD]
+Reviewer: Zeynep Çelik
 Aim: to understand the current booking process, the data it collects and the rules it applies, using the documents that already exist.
 
 ## 1. Documents to look for
@@ -52,6 +52,11 @@ Evidence file naming: the record number followed by a short Turkish name, e.g. `
 
 ## 4. Summary (fill in after the review)
 
-- Number of documents reviewed: [TBD]
-- Main findings (3–5 bullet points): [TBD]
-- Rules already written in existing documents vs. rules that exist only in practice: [TBD]
+- Number of documents reviewed: 3 (DOC-08, DOC-10, DOC-11), all web pages of the university library. DOC-01 to DOC-07 and DOC-09 were not reviewed: no booking forms, loan registers or lab notices were obtained.
+- Main findings:
+  1. The library's booking is self-service and login-protected (DOC-08), and covers only its six group study rooms (DOC-10).
+  2. The library's written rules limit a booking to 2 hours, once a day per student, up to 3 days ahead, for groups of 3–8 (DOC-10).
+  3. A booking is cancelled if the key is not collected within 15 minutes (DOC-10), which is close to rule R8 of CampusSlot.
+  4. Arrival is checked by hand at the information desk (key against ID cards), not by the system (DOC-10).
+  5. The catalogue runs on Koha with a VuFind interface; room booking is one of several library services (DOC-11, DOC-08).
+- Rules already written in existing documents vs. rules that exist only in practice: **Written** (DOC-10): booking limits, the 15-minute key rule, the key against ID cards, 24/7 opening and a staff-decided sanction for rule violations. **Only in practice** (interviews, not in the documents): staff approval of bookings between 09:00 and 17:00 (INT-02, K8), and in the laboratories every rule, including verbal permission for critical equipment (INT-01, L6). No automatic penalty for repeated no-shows exists in writing or in practice.

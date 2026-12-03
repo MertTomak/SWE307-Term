@@ -7,7 +7,7 @@ Number of interviews: 2
 
 Planned length: about 15 minutes each, 10 questions
 Language: Turkish (questions below are given in Turkish with an English translation)
-Interviewer: Zeynep [surname TBD]
+Interviewer: Zeynep Çelik
 
 The guides were shortened on 27 Nov 2026, before the interviews, from 18 to 10 questions each so that each interview fits into about 15 minutes. Related questions were merged; every figure the team needs (Section 4) is still asked.
 
@@ -86,20 +86,20 @@ If the interviewee gives a range ("5–10"), the range is recorded; if they do n
 | Field | Value |
 |---|---|
 | Interview ID | INT-01 / INT-02 |
-| Date and time | [TBD] |
-| Place / mode | Face to face, [TBD: place] |
-| Interviewee role (no name) | [TBD] |
+| Date and time | ____ |
+| Place / mode | ____ |
+| Interviewee role (no name) | ____ |
 | Interviewer | Zeynep |
 | Consent to notes / audio | [Yes/No] / [Yes/No] |
-| Duration | [TBD] minutes |
+| Duration | ____ minutes |
 
 **Answers:** one short paragraph per question (L1–L10 or K1–K10). Write what the person said; mark direct quotes with quotation marks.
 
-**Key findings (3–5 bullet points):** [TBD]
+**Key findings (3–5 bullet points):** ____
 
-**Figures (Section 4):** resources [TBD] · bookings per week [TBD] · minutes per booking [TBD] · hours per week [TBD] · no-show rate [TBD] · opening hours [TBD] · R9 recount and window [TBD]
+**Figures (Section 4):** resources ____ · bookings per week ____ · minutes per booking ____ · hours per week ____ · no-show rate ____ · opening hours ____ · R9 recount and window ____
 
-**Documents obtained:** list with DOC IDs from Appendix D. [TBD]
+**Documents obtained:** list with DOC IDs from Appendix D: ____
 
 **Summary confirmed by the interviewee:** [by e-mail on date / read back at the end of the interview]
 
