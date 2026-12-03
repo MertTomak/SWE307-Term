@@ -181,3 +181,27 @@ N = 35 responses (26–28 Nov 2026). All 35 answered "Yes" to the consent questi
 | Q10 "A short ban for frequent no-shows is fair" (1 = strongly disagree, 5 = strongly agree) | 1: 1 · 2: 1 · 3: 7 · 4: 8 · 5: 18 · **mean 4.17** · 4–5: 26 (74%) |
 | Q11 Likelihood of using such an application (1–5) | 1: 1 · 2: 1 · 3: 13 · 4: 7 · 5: 13 · **mean 3.86** · 4–5: 20 (57%) |
 | Q12 Open answer | 1 answer: the respondent had no problem with the booking process before. No themes could be coded. |
+
+### Charts (N = 35)
+
+![Q1 Year of study](../diagrams/5.4_survey-Q1_Zeynep.png)
+
+![Q2 Times a free place was needed last month](../diagrams/5.4_survey-Q2_Zeynep.png)
+
+![Q3 How respondents book today](../diagrams/5.4_survey-Q3_Zeynep.png)
+
+![Q4 Difficulty of finding a free place](../diagrams/5.4_survey-Q4_Zeynep.png)
+
+![Q5 Time spent finding a free place](../diagrams/5.4_survey-Q5_Zeynep.png)
+
+![Q6 Seeing a reserved room or lab unused](../diagrams/5.4_survey-Q6_Zeynep.png)
+
+![Q7 Not showing up for a reservation; main reason](../diagrams/5.4_survey-Q7_Zeynep.png)
+
+![Q8 Difficulty of borrowing equipment](../diagrams/5.4_survey-Q8_Zeynep.png)
+
+![Q9 Importance of features](../diagrams/5.4_survey-Q9_Zeynep.png)
+
+![Q10 A short ban for frequent no-shows is fair](../diagrams/5.4_survey-Q10_Zeynep.png)
+
+![Q11 Likelihood of using such an application](../diagrams/5.4_survey-Q11_Zeynep.png)

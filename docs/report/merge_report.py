@@ -78,11 +78,17 @@ MANIFEST = [
      ["5.13-5.14_report-text_Mert.md"], "Mert", None),
     ("5.15", "References",
      ["5.15_references_Arzum.md"], "Arzum", None),
+    ("", "Appendices: Fact-Finding Evidence",
+     ["../fact-finding/A_survey_Zeynep.md", "../fact-finding/B_interview_guides_Zeynep.md",
+      "../fact-finding/B1_interview-record_INT-01_Zeynep.md",
+      "../fact-finding/B2_interview-record_INT-02_Zeynep.md",
+      "../fact-finding/C_observation_form_Zeynep.md", "../fact-finding/D_document_review_Zeynep.md"],
+     "Zeynep", None),
 ]
 
 
 def section_heading(section_id: str, title: str) -> str:
-    return f"# {section_id} {title}\n"
+    return f"# {section_id} {title}\n" if section_id else f"# {title}\n"
 
 
 def missing_block(owner: str, status: str) -> str:
