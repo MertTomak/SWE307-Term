@@ -14,7 +14,7 @@ Aim: to check, on site, whether rooms and labs that are reserved or scheduled ar
 | Time (start – end) | 14:00 – 15:00 |
 | Building / floor / corridor | ANK building, 2nd floor; observed from a table opposite the group rooms |
 | Rooms observed | 4 rooms that could be seen from the table |
-| Source of booking information | The university's room reservation web page, which shows which rooms are booked at which hours |
+| Source of booking information | The university library's group study room web page and its room booking service (DOC-10), which, according to the observer, show which rooms are booked at which hours |
 | How this form was filled | No written notes or photographs were made during the session. The observer answered the form's questions from memory on 3 Dec 2026, the day after the session; the form is the record of those answers. |
 
 ## 2. Rules for the observer
@@ -30,12 +30,12 @@ The observer followed these rules: nobody was approached, no names or faces were
 
 | Room ID | Type (ROOM / LAB) | Capacity | Booked or scheduled for this hour? (Y / N / Unknown) | Source of booking info |
 |---|---|---|---|---|
-| R-1 | ROOM (group room: tables and armchairs only) | 6–8 | N | University room reservation web page |
-| R-2 | ROOM (same) | 6–8 | N | University room reservation web page |
-| R-3 | ROOM (same) | 6–8 | N | University room reservation web page |
-| R-4 | ROOM (same) | 6–8 | N | University room reservation web page |
+| R-1 | ROOM (group room: tables and armchairs only) | 6–8 | N | Library group study room page and booking service (DOC-10) |
+| R-2 | ROOM (same) | 6–8 | N | Library group study room page and booking service (DOC-10) |
+| R-3 | ROOM (same) | 6–8 | N | Library group study room page and booking service (DOC-10) |
+| R-4 | ROOM (same) | 6–8 | N | Library group study room page and booking service (DOC-10) |
 
-The observer gave one capacity ("6–8 people") for all four rooms. There was no laboratory among the rooms.
+These are group study rooms of the kind the library page describes (DOC-10), so they fall under the library's own booking system, which is out of scope for CampusSlot (5.2.3). The observer gave one capacity ("6–8 people") for all four rooms. There was no laboratory among the rooms.
 
 ## 4. Snapshot table
 
