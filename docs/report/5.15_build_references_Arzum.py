@@ -70,7 +70,9 @@ def sort_key(entry):
 
 
 def main():
-    files = sorted(p for p in REPORT_DIR.glob("*.md") if p != OUTPUT)
+    # Skip the merged draft (CampusSlot_Report_*): it repeats every section (H54).
+    files = sorted(p for p in REPORT_DIR.glob("*.md")
+                   if p != OUTPUT and not p.name.startswith("CampusSlot_Report"))
     seen = set()
     entries = []
     used_files = 0
