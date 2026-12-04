@@ -120,7 +120,7 @@ def build_assumptions() -> Sheet:
         ("Late-joining members", 1,
          "Yagiz Asker joined after kickoff (C17)"),
         ("Days worked by the late member", 11,
-         "Provisional join date 26 Nov -> 11 days to 6 Dec. [TBD: confirm]"),
+         "Join date 26 Nov -> 11 days to 6 Dec, confirmed by Yagiz on 2 Dec (H44)"),
     ]
     for i, (label, value, note) in enumerate(rows, start=3):
         sh.set_text(i, 1, label)
@@ -187,7 +187,7 @@ def build_cost_benefit(a: dict) -> tuple[Sheet, dict]:
         af_terms.append(factor)
         sh.set_number(r, 1, t)
         sh.set_formula(r, 2, "$B$9", net)
-        sh.set_formula(r, 3, f"1/(1+Assumptions!$B$5)^A{r}", factor)
+        sh.set_formula(r, 3, f"1/(1+Assumptions!$B$7)^A{r}", factor)
         sh.set_formula(r, 4, f"B{r}*C{r}", disc)
         sh.set_formula(r, 5, f"E{r - 1}+D{r}", cum)
         discounted[t] = (r, disc, cum)
@@ -337,8 +337,9 @@ def workbook_xml(sheet_names: list[str]) -> str:
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-        '<calcPr fullCalcOnLoad="1"/>'
+        # The schema fixes the order: <sheets> first, <calcPr> after it. Excel refuses the other order.
         f'<sheets>{sheets}</sheets>'
+        '<calcPr fullCalcOnLoad="1"/>'
         "</workbook>"
     )
 
@@ -350,6 +351,13 @@ def workbook_rels_xml(n: int) -> str:
         f'Target="worksheets/sheet{i + 1}.xml"/>'
         for i in range(n)
     )
+    # styles.xml is used only through this link. Without it the bold cells (s="1") point to a
+    # style that does not exist, and Excel refuses to open the file.
+    rels += (
+        f'<Relationship Id="rId{n + 1}" '
+        'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" '
+        'Target="styles.xml"/>'
+    )
     return (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -358,7 +366,9 @@ def workbook_rels_xml(n: int) -> str:
     )
 
 
-CONTENT_TYPES = (
+def content_types(n_sheets: int) -> str:
+    # One Override per sheet. A sheet without one is a part Excel cannot read (it asks to repair).
+    return (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
     '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.'
@@ -372,10 +382,10 @@ CONTENT_TYPES = (
         f'<Override PartName="/xl/worksheets/sheet{i}.xml" '
         'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'
         'worksheet+xml"/>'
-        for i in (1, 2, 3)
+        for i in range(1, n_sheets + 1)
     )
     + "</Types>"
-)
+    )
 
 ROOT_RELS = (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -392,7 +402,9 @@ STYLES = (
     '<font><sz val="11"/><name val="Calibri"/></font>'
     '<font><b/><sz val="11"/><name val="Calibri"/></font>'
     "</fonts>"
-    '<fills count="1"><fill><patternFill patternType="none"/></fill></fills>'
+    # Excel expects the two built-in fills (none, gray125) at index 0 and 1.
+    '<fills count="2"><fill><patternFill patternType="none"/></fill>'
+    '<fill><patternFill patternType="gray125"/></fill></fills>'
     '<borders count="1"><border/></borders>'
     '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0"/></cellStyleXfs>'
     '<cellXfs count="2">'
@@ -446,7 +458,7 @@ def build(check: bool = False):
               "Mismatches found -- fix before committing.")
 
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", CONTENT_TYPES)
+        z.writestr("[Content_Types].xml", content_types(len(sheets)))
         z.writestr("_rels/.rels", ROOT_RELS)
         z.writestr("xl/workbook.xml", workbook_xml([s.name for s in sheets]))
         z.writestr("xl/_rels/workbook.xml.rels", workbook_rels_xml(len(sheets)))
