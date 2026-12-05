@@ -34,7 +34,7 @@ In PowerShell, in `backend/`. The variables set here win over `backend/.env`, be
 
 ```powershell
 $env:DATABASE_URL = "<Neon connection string>"
-$env:SEED_PASSWORD = "<secret seed password>"
+$env:SEED_PASSWORD = "<seed password>"   # optional: the demo keeps the known seed password (team decision 28 Nov, H27)
 npm run prisma:deploy     # creates the tables and the R3 overlap constraint
 npm run db:seed           # demo users, 13 resources, reservations in all 7 statuses (deletes existing rows)
 Remove-Item Env:DATABASE_URL, Env:SEED_PASSWORD   # back to your local database
@@ -98,7 +98,7 @@ On Render, set `CORS_ORIGIN` to the Vercel production URL exactly, for example `
 
 ## 6. Smoke test (5 minutes)
 
-1. Open the Vercel URL on a phone. Log in as `student1@campusslot.test` with the secret seed password.
+1. Open the Vercel URL on a phone. Log in as `student1@campusslot.test` with the seed password.
 2. Reload the page: you stay logged in, no 404.
 3. Check in with a door code of a room that has a reservation starting in the next 10 minutes (door codes are in the admin view, `100001`–`100013` after the seed).
 4. Log in as `admin@campusslot.test`: admin pages open, campus pages do not.
