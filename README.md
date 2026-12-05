@@ -4,6 +4,18 @@ CampusSlot (Campus Resource Reservation and QR Check-in System) is a web applica
 
 Course project for SWE307 Software Systems Analysis and Design.
 
+Demo: https://campusslot-psi.vercel.app (fictional seed data, reset before the presentation).
+
+## Screenshots
+
+From the test run of 2 Dec 2026 (5.12); all test screenshots are in [`docs/test-evidence`](docs/test-evidence).
+
+| Search resources (TC-10) | Reservation confirmed (TC-14) |
+|---|---|
+| ![Search for a lab](docs/test-evidence/TC-10_search-lab.jpg) | ![Reservation confirmed](docs/test-evidence/TC-14_room-confirmed.jpg) |
+| **Check in with the door code (TC-32)** | **Admin: QR code and door code (TC-44)** |
+| ![Check in with the door code](docs/test-evidence/TC-32_code-checkin.jpg) | ![Admin resource with QR code](docs/test-evidence/TC-44b_qr-and-code.jpg) |
+
 ## Folder structure
 
 - `/frontend` - React + Vite + TypeScript web client

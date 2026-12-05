@@ -1,8 +1,9 @@
 # Runs the backend tests (5.12) against a real PostgreSQL on every push to any
-# branch and on every pull request that touches the backend.
+# branch and on every pull request that touches the backend, and on a manual run.
 name: Backend tests
 
 on:
+  workflow_dispatch: # manual run from the Actions tab or `gh workflow run`
   pull_request:
     paths: ["backend/**", ".github/workflows/backend-tests.yml"]
   push:
