@@ -7,7 +7,7 @@
 | Date of the answers | 28 Nov 2026 (e-mail) |
 | Mode | Written interview by e-mail: the 10 questions of the INT-01 guide (Appendix B, Section 2) were sent by e-mail and answered in writing. |
 | Interviewee role (no name) | Research assistant in the laboratory team of the ANK building (the colleague the first contact referred us to) |
-| Interviewer | Zeynep |
+| Interviewer | Mert Tomak (sent the questions by e-mail on 27 Nov and received the answers); interview guide and record by Zeynep |
 | Consent | The interviewee answered for the course project and agreed that the conversation can be referred to; the report names only the role. |
 | Evidence | The e-mail with the written answers (kept in the team's private folder). |
 
