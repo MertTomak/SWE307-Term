@@ -11,8 +11,8 @@ Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verif
 | Item | Status | Note |
 |---|---|---|
 | Report PDF with 5.1–5.15 | 🟡 | `python3 docs/report/merge_report.py --pdf`. Only 5.15 is missing in the merge. |
-| Presentation (slides) | 🟡 | Template exists (Arzum). Content and Yağız's 1-minute talk notes exist. |
-| Video, 2 minutes at most | ❌ | Arzum owns it. Needs the working software. |
+| Presentation (slides) | ✅ | 18 slides in `docs/presentation/CampusSlot_presentation.pptx`, with speaker notes for each presenter. Moved from Arzum to Yağız by team decision on 4 Dec (H59). Each presenter checks their own slides. |
+| Video, 2 minutes at most | ✅ | 1 min 40 s, no voice (team decision 4 Dec): `docs/presentation/CampusSlot_video.mp4`; contents and sources in `docs/presentation/video-notes_Yagiz.md`. Moved from Arzum to Yağız on 4 Dec (H59). It is uploaded as its own file, not inside the slides. |
 | Working software | 🟡 | Backend and frontend are on `main`. Needs a demo run, README steps, demo hosting. |
 | 5.14 AI usage statement | 🟡 | Mandatory. Blank rows below. |
 | At least 8 peer-reviewed sources | 🟡 | 5.3 has 9 core sources, source 8 is unconfirmed. |
@@ -35,7 +35,7 @@ Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verif
 | 5.11 Value and benefit | Mert | 🟡 | Replace C13–C16 with Zeynep's measured numbers (minutes per booking decides the sign of NPV); rerun model and workbook | 29 Nov |
 | 5.12 Implementation and testing | Görkem | 🟡 | Test plan done. k6 load test script for TC-48 done (PR #11). ST-01–ST-15 pre-checked 28 Nov, all passed (H27). To do: formal run (`npm run test:full`, manual cases, k6 on the demo), results and screenshots. Manual cases on the six skeleton screens (H50) are tested through the API if the screens are not ready, and 5.12 says so | 1–3 Dec |
 | 5.13 Team roles matrix | Mert | 🟡 | Full name, student ID, section for Mert, Zeynep, Erol, Enes, Görkem, Yağız | 30 Nov |
-| 5.14 AI usage | everyone | 🟡 | Blank rows: **5.2, 5.13, Presentation and video**. Every row needs a real reviewer name | 4 Dec |
+| 5.14 AI usage | everyone | ✅ | All 19 rows filled, each with a reviewer, no [TBD] left (checked 8 Dec) | 4 Dec |
 | 5.15 References | Arzum | ❌ | Assemble last from every section's references | 4 Dec |
 
 ## C. Software
@@ -61,7 +61,7 @@ Status: ✅ done · 🟡 draft exists, work left · ❌ missing · ❓ not verif
 | H10 PM defaults D1–D4 | ✅ | Closed by Erol's merge; Zeynep confirmed on her side |
 | H29 / H30(b) KVKK open questions | 🟡 | Ask the instructor in the meeting; H30(b) is a manual check of kvkk.gov.tr |
 | Library interview and instructor meeting | 🟡 | 27 Nov, 13:00. Bring the answers to Mert for 5.1, 5.3, 5.11 |
-| Yağız's join date and agreed work | 🟡 | Provisional date 26 Nov in 5.11; replace and rerun the model |
+| Yağız's join date and agreed work | ✅ | 26 Nov, confirmed by Yağız on 2 Dec (H44), so the 5.11 figures do not change. Work: 5.6 DFDs, the value-analysis talk, and since 4 Dec the slides and the video (H59) |
 
 ## E. Calendar
 
