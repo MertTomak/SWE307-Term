@@ -64,7 +64,7 @@ npm run dev                   # API on http://localhost:3000/api/v1 with auto-re
 
 **Without Docker or a PostgreSQL install** (development only): `npm run db:local` starts a PostgreSQL (PGlite, compiled to WebAssembly) on port 5433 and prints the `DATABASE_URL` to use. Keep it running in a second terminal and set `DB_POOL_MAX=1` in `.env`. CI, the demo and production use a real PostgreSQL server.
 
-**Demo accounts** (`npm run db:seed`): `admin@campusslot.test` (Resource Admin), `staff1@` and `staff2@campusslot.test` (Academic Staff), `student1@` to `student4@campusslot.test` (Student). All use the password in `SEED_PASSWORD` (default `CampusSlot123!`; the demo database must be seeded with a secret one). The names are fictional. 13 resources (5 rooms, 4 labs, 4 pieces of equipment) with door codes `100001` to `100013`, and reservations in all 7 statuses. The seed deletes all existing rows first.
+**Demo accounts** (`npm run db:seed`): `admin@campusslot.test` (Resource Admin), `staff1@` and `staff2@campusslot.test` (Academic Staff), `student1@` to `student4@campusslot.test` (Student). All use the password in `SEED_PASSWORD` (default `CampusSlot123!`; the demo keeps the known password, because its data is fictional). The names are fictional. 13 resources (5 rooms, 4 labs, 4 pieces of equipment) with door codes `100001` to `100013`, and reservations in all 7 statuses. The seed deletes all existing rows first.
 
 **Tests**: `npm test` (details and the test database in `backend/tests/README.md`). For a local test database: `npm run db:local -- --memory --database campusslot_test --port 5434`, then `DATABASE_URL_TEST="postgresql://postgres:postgres@127.0.0.1:5434/campusslot_test?sslmode=disable"` and `DB_POOL_MAX=1`.
 
