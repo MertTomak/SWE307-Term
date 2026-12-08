@@ -5,7 +5,7 @@ Target group: students who use classrooms, laboratories or equipment outside sch
 Target sample: at least 30 responses
 Tool: Google Forms (anonymous, no e-mail collection)
 Language: Turkish (the form is shown to students in Turkish; an English translation is given in Part 2 for the report)
-Collection period: 26–28 November 2026 (opened 26 Nov; planned close 28 Nov, 23:59)
+Collection period: 26–28 November 2026 (opened 26 Nov; closed 28 Nov)
 
 ---
 
